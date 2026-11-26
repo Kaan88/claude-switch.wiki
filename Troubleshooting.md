@@ -1,0 +1,113 @@
+# Troubleshooting
+
+Find the message with your browser's search (**Ctrl+F**). Newer or older versions may word things differently.
+
+## Chat will not send
+
+Your draft is kept in all these cases.
+
+| Message | Cause | Fix |
+| --- | --- | --- |
+| **The terminal is showing a full-screen view. Return to the CLI prompt first.** | A full-screen program is open. New Claude Code sessions may use its full-screen renderer. | Close the full-screen view. For the renderer: type `/tui default` in the terminal (`/tui` alone shows which is active). The change is saved. |
+| **The current session could not be verified. Check the terminal.** | Most often a brand-new session: no transcript exists until the first message. | Type the first message in the terminal. If it persists, close the tab and reopen the session. |
+| **Session changed in the terminal. Reopen the session to attach its transcript.** | `/clear`, `/resume` or similar started another session in this tab. | Use the Terminal layout, or close the tab and open the new session from Sessions. |
+| **No quiet, empty Claude Code prompt is visible. Check the terminal.** | A command (chip or `/`) needs an idle, empty prompt. | Wait a moment. Clear the input line or close any menu in the terminal. Try again, or type the command there. |
+| **Open the terminal to check** | The app cannot tell that Claude is ready (common right after resuming). | Look at the terminal. If ready, **Send anyway**. |
+| **The CLI input line already contains text or an attachment.** | Something is typed in the terminal. | Send or delete it there. |
+| **The CLI input line is not visibly empty.** | Same, during **Send now**. | Wait, or use the terminal. |
+| **Close the CLI menu in the terminal before sending.** | A menu is open. | Finish it or press Esc there. |
+| **Answer the permission question in the terminal.** | Claude asks permission. | Answer it there. Nothing overrides this. |
+| **Waiting for your answer in the terminal** | A tool or question is pending (or a tool is just slow). | Check the terminal. |
+| **The terminal rang its bell. Check the terminal.** | Claude Code wants attention. | Look there. |
+| **Claude Code commands are shown in the terminal.** | A command's result is in the terminal. | Finish there. |
+| **Bracketed paste is unavailable.** | The program cannot take pasted text safely now. | Type in the terminal. |
+| **A turn is running. Use Queue to send after it ends.** | Claude is busy. | Queue, or wait. |
+| **A turn is running. Wait for it to finish before running this command.** | Commands need an idle prompt. | Wait, or Stop. |
+| **Queue paused while the terminal has focus.** | You are in the drawer. | Click the composer. |
+| **Queue cancelled by terminal input or layout change. Draft kept.** | You typed in the terminal or switched layout. | Send or queue again. |
+| **The session changed or ended. The queue was cancelled; draft kept.** | As it says. | Check the terminal, then resend. |
+| **Claude Code has ended.** | The program exited. | Close the tab and open the session again. |
+| **The draft has unsupported control characters.** | Hidden characters in pasted text. | Delete and retype that part. |
+| **Remove attachments before running a slash command.** | Commands take no attachments. | Click **×** on each. |
+
+### Text or pictures stuck half-way
+
+| Message | Fix |
+| --- | --- |
+| **Input is already in the CLI. Use Press Enter…** | Click **Press Enter**. Do not resend. |
+| **Staged input not confirmed.** | Check the terminal. Press Enter will not paste again. |
+| **Command did not appear on the CLI input line** / **Command not submitted.** | Check the input line in the terminal, remove leftovers, retry. |
+| **No image marker yet.** / **Image send interrupted.** | The CLI may already hold the picture. Remove it in the terminal, then retry. |
+| **The clipboard changed.** | Paste the picture into Chat again. |
+| **No empty CLI input line for the picture.** | Clear the input line in the terminal. |
+| **Claude Code did not report a model / effort change.** | Check the terminal. |
+
+## Opening a session
+
+| Message | Cause | Fix |
+| --- | --- | --- |
+| **This session is already open in a terminal / the desktop app (account …, process …). Close it there first.** | Two copies would lose messages. | Close it there, or **Open a copy**. The desktop app keeps even idle sessions open. |
+| **This session was opened a moment ago. Give it a few seconds to start.** | Short guard against a double start. | Wait about 20 seconds. |
+| **A launch reservation is still active for the verified session.** | An earlier launch was interrupted. | Wait a minute. |
+| **Could not verify that the session is closed in every account.** | Running-session records could not be read completely. | Press **F5** and retry. |
+| **The account "…" is not signed in to the CLI yet.** | As it says. | **Accounts…** → **Sign in to CLI**. |
+| **… cannot reach this transcript through its projects directory.** / **Could not use Main's projects directory for …** | That account has its own separate transcript folder, so it does not see shared sessions. The app will not replace it. | Open the session with the first account. Check **Accounts…** for what is not shared. |
+| **A native .exe is required; batch shims are not supported** / **A native claude.exe on PATH is required…** | Only `claude.cmd`/`.bat` was found. | Install the native Claude Code CLI and make sure `claude.exe` is on `PATH`. Restart Claude Switch. |
+| **That folder does not exist or is not accessible.** | New session folder is wrong. | Correct the path. |
+| **The original session folder is not available.** | The folder was moved or deleted. | Restore it. |
+| **Desktop handoff timed out after 30 seconds.** | Claude Code did not answer. | Look in Desktop before retrying. |
+| **The Claude desktop app was not found on this computer.** | Not installed, or not in a known place. | Install it from Anthropic. |
+| **The Claude desktop app was found, but its installation could not be verified.** | Signature or registration check failed. | Repair or reinstall the desktop app. |
+
+## `--agent '…' not found`
+
+The new handover chat ends with `--agent '…' not found. Available agents: …`. This comes from Claude Code.
+
+The agent name is wrong for that account or project. Often a **model** name was put in the agent setting.
+
+Fix: **Settings → Handovers → Default CLI agent**: clear it, or enter a name from the list in the error. Then **Handovers…** in the session's details still has your saved text.
+
+## Saving names, pins and settings
+
+| Message | Cause | Fix |
+| --- | --- | --- |
+| **… marks.json changed on disk. Restart before saving marks.** | Usually two Claude Switch windows, often after `/switch-compact`. | Close all Claude Switch windows and open one. Closing a window ends its tab programs. Then redo the change. |
+| **Settings changed on disk. Restart to use the current settings.** | Same, for settings. | Same. |
+| **Another window changed these settings. Review the current values and retry.** | Both changed the same setting. | Check the value and set it again. |
+| **Settings could not be read** | Damaged settings file. | **Reset settings** (keeps a backup). See [[Settings]]. |
+| **Session marks are read-only** / **Repair marks.json before starting a handover session.** | The marks file in `%APPDATA%\claude-switch` is damaged. | Move it aside as a backup. Local names and pins start empty. |
+
+## Handovers
+
+| Message | Fix |
+| --- | --- |
+| **OpenCode executable not found.** | Install OpenCode, or set `OPENCODE_EXE` to its full path and restart. |
+| **OpenCode did not list any models.** | Set up a provider in OpenCode. Then **Refresh models**. |
+| **OpenCode did not complete the summary.** / **returned no assistant text** / **returned a tool event in text-only mode** | Try again or pick another model. |
+| **No consent for …** (command line, plugin) | Make one handover in the window and approve the provider. |
+| **Choose a provider/model in the window or specify --model.** | Same. |
+| **Session not verified** / **The terminal's session changed or could not be verified. Nothing was sent.** | Start the handover from the session's row in Sessions. |
+| **Session not indexed yet** | Press **F5** and try again. |
+| **Sign in to Claude Code as … first.** | **Accounts…** → **Sign in to CLI**. |
+| **Timed out waiting for the handover window. The outcome is unknown…** | Look for the new tab before retrying. |
+| **A transcript record exceeds 48 MiB** | This session cannot be handed over. |
+| **Handover transcript exceeds 64 MiB** | Older version. Update the app. The current limit is 2 GiB. |
+
+## Usage
+
+See the table in [[Accounts and usage]]. After signing in outside the app, click **Refresh**.
+
+## Other
+
+| Problem | Fix |
+| --- | --- |
+| **Paste not sent** | Use the Chat composer for several lines. |
+| **Not every link was made** | A file or folder is in the way, or in use. Close Claude Code and click **Link now** again. |
+| **Tabs not reopened: …** | The list says why for each. Open them from Sessions. |
+| A file link in chat does nothing | Only existing files in the session folder, or ones Claude wrote, are links. |
+| **This file exceeds the 1 MiB preview limit.** / **is not UTF-8** | **Open in editor**. |
+| An extra account's Desktop stays at sign-in | Use email sign-in. See [[Accounts and usage]]. |
+
+## Still stuck?
+
+[Open an issue](https://github.com/Kaan88/claude-switch/issues). Quote the message exactly. Remove names, paths and conversation text from screenshots first: issues are public.
