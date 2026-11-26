@@ -19,7 +19,7 @@
 | Sessions | F2 | Rename session |
 | Sessions | Ctrl+D | Pin / unpin |
 | Sessions | Delete | Hide (Undo offered) |
-| Sessions (Archived) | Ctrl+click or Space | Add / remove from selection |
+| Sessions (Archived here) | Ctrl+click or Space | Add / remove from selection |
 | Sessions | Esc | Clear search |
 | Sessions | Tab | Move between list, search and account selector |
 | Account selector focused | Shift+Enter | Open the usage pop-up |

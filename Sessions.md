@@ -15,7 +15,7 @@ It shows sessions from both the CLI and the desktop app. Press **F5** or the rel
 - **Ctrl+Enter** opens as another account
 - **Esc** closes
 
-**Filters:** the chips **All**, **Running**, **Waiting**, **Pinned**, **Unseen**. **Hidden** appears if Show hidden is on. **Archived** appears if you have archived something.
+**Filters:** the chips **All**, **Running**, **Waiting**, **Pinned**, **Unseen**. **Hidden** appears if Show hidden is on. **Archived here** appears if you have archived something in Switch.
 
 **Waiting is a guess** from the transcript. It does not promise that Claude is ready, and it cannot see permission questions.
 
@@ -85,11 +85,13 @@ Archiving takes old sessions out of the normal views. Nothing is moved or delete
 
 **Pinned and running sessions are skipped.** A greyed **Archive session…** says which of the two applies.
 
-Archived sessions still show up in search, marked **Archived**. To bring them back, click the **Archived** chip, select rows (**Ctrl+click** or **Space**), then **Archive ▾** → **Unarchive selection**. There is also **Unarchive all…**.
+Archived sessions still show up in search, marked **Archived**. To bring them back, click the **Archived here** chip, select rows (**Ctrl+click** or **Space**), then **Archive ▾** → **Unarchive selection**. There is also **Unarchive all…**.
 
 **Summary report…** saves a Markdown file about your archived sessions. It contains conversation text, so treat it as private.
 
 Archive and Hide are separate marks.
+
+**Claude Desktop has its own archive**, separate from this one. In Switch, "Archived" always means Switch's archive. Sessions archived in the desktop app are left out of the list unless **Settings → Sessions → Show sessions archived in the desktop app** is on; their details then say **Desktop archive: yes**. Unarchive them in the desktop app.
 
 ## How do I open a session?
 

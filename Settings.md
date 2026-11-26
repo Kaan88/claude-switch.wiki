@@ -35,13 +35,13 @@ Changes apply at once. In the category list use **↑ / ↓**; **Tab** enters th
 | Setting | What it does |
 | --- | --- |
 | Open CLI sessions in a tab of this window | Off: they open in a separate console window. |
-| Show archived sessions | Shows sessions that are archived in the desktop app. |
+| Show sessions archived in the desktop app | Claude Desktop's own archive. Switch's Archive is separate. Off by default; when on, those sessions are listed dimmed and their details say **Desktop archive: yes**. |
 | Show sessions started by tools | Shows sessions made by tools and subagents, not by you. |
 | Show hidden | Shows hidden sessions and folders, and the Hidden filter. |
 | Background session alerts | Toast and mark, Mark only, or Off. |
 | Include topics when suggesting names | Adds topic suggestions, and sends your existing topic labels with the request. |
 
-Claude Switch's own archive is separate: use the **Archived** chip. See [[Sessions]].
+Claude Switch's own archive is separate: use the **Archived here** chip. See [[Sessions]].
 
 ## Usage
 
