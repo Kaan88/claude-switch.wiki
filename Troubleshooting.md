@@ -8,15 +8,17 @@ Your draft is kept in all these cases.
 
 | Message | Cause | Fix |
 | --- | --- | --- |
-| **The terminal is showing a full-screen view. Return to the CLI prompt first.** | A full-screen program is open. New Claude Code sessions may use its full-screen renderer. | Close the full-screen view. For the renderer: type `/tui default` in the terminal (`/tui` alone shows which is active). The change is saved. |
+| **The terminal is showing a full-screen view. Return to the CLI prompt first.** | A full-screen program is open, or Claude Code uses its full-screen renderer. | Close the full-screen view. For the renderer: type `/tui default` in the terminal (`/tui` alone shows which is active), or turn on **Settings → Sessions → Classic terminal view for Claude tabs** and open a new tab. |
 | **The current session could not be verified. Check the terminal.** | Most often a brand-new session: no transcript exists until the first message. | Type the first message in the terminal. If it persists, close the tab and reopen the session. |
-| **Session changed in the terminal. Reopen the session to attach its transcript.** | `/clear`, `/resume` or similar started another session in this tab. | Use the Terminal layout, or close the tab and open the new session from Sessions. |
+| **Session changed in the terminal. Reopen the session to attach its transcript.** | The tab could not follow `/clear`, `/resume` or similar to the new session. (Normally it follows by itself.) | Use the Terminal layout, or close the tab and open the new session from Sessions. |
 | **No quiet, empty Claude Code prompt is visible. Check the terminal.** | A command (chip or `/`) needs an idle, empty prompt. | Wait a moment. Clear the input line or close any menu in the terminal. Try again, or type the command there. |
 | **Open the terminal to check** | The app cannot tell that Claude is ready (common right after resuming). | Look at the terminal. If ready, **Send anyway**. |
 | **The CLI input line already contains text or an attachment.** | Something is typed in the terminal. | Send or delete it there. |
 | **The CLI input line is not visibly empty.** | Same, during **Send now**. | Wait, or use the terminal. |
 | **Close the CLI menu in the terminal before sending.** | A menu is open. | Finish it or press Esc there. |
-| **Answer the permission question in the terminal.** | Claude asks permission. | Answer it there. Nothing overrides this. |
+| **Answer Claude's request above.** / **Answer Claude's question above.** | A permission, plan or question card is waiting in the chat. | Answer it on the card. |
+| **Choose in Claude Code's menu above, or open the terminal.** | A menu card is showing. | Choose there, or press **Esc** on the card. |
+| **Answer the permission question in the terminal.** | Chat cannot read this prompt safely (for example a subagent may be asking, or two calls wait at once), so it shows **Open terminal** instead of choices. | Answer it there. Nothing overrides this. |
 | **Waiting for your answer in the terminal** | A tool or question is pending (or a tool is just slow). | Check the terminal. |
 | **The terminal rang its bell. Check the terminal.** | Claude Code wants attention. | Look there. |
 | **Claude Code commands are shown in the terminal.** | A command's result is in the terminal. | Finish there. |
@@ -42,6 +44,10 @@ Your draft is kept in all these cases.
 | **No empty CLI input line for the picture.** | Clear the input line in the terminal. |
 | **Claude Code did not report a model / effort change.** | Check the terminal. |
 
+### When Chat leaves a prompt to the terminal
+
+Chat answers permission, plan, question and menu prompts with cards. When it cannot read a prompt safely, the card has **Open terminal** and no choices: click it and answer in the terminal. This is on purpose. It happens with a subagent that may be asking, two pending tool calls, a question with several parts, a menu without numbered rows, and prompts that look different from what Chat expects. Chat was not tried against every Claude Code version, so a new wording can land here. Nothing is answered unless you click.
+
 ## Opening a session
 
 | Message | Cause | Fix |
@@ -65,13 +71,19 @@ The new handover chat ends with `--agent '…' not found. Available agents: …`
 
 The agent name is wrong for that account or project. Often a **model** name was put in the agent setting.
 
-Fix: **Settings → Handovers → Default CLI agent**: clear it, or enter a name from the list in the error. Then **Handovers…** in the session's details still has your saved text.
+Fix: **Settings → Handovers → New chat starts as**: choose **None (plain Claude)** or an agent from the list. Then **Handovers…** in the session's details still has your saved text.
+
+## Two windows
+
+- Names, pins, hiding and settings from two windows are merged: each window applies only its own changes. Only the same field changed differently in both is refused, with a notice naming it. Nothing asks for a restart.
+- **The second window does not save its tabs unless it is the last one.** While the first window runs, closing the second leaves the first window's saved tabs alone. If the second window closes after the first has gone, it saves its own tabs (when it has any).
+- Only one window restores tabs at start, even if two start together.
 
 ## Saving names, pins and settings
 
 | Message | Cause | Fix |
 | --- | --- | --- |
-| **… marks.json changed on disk. Restart before saving marks.** | Usually two Claude Switch windows, often after `/switch-compact`. | Close all Claude Switch windows and open one. Closing a window ends its tab programs. Then redo the change. |
+| **… marks.json changed on disk. Restart before saving marks.** | Usually an older version with two windows. | Update. If it still shows, close all Claude Switch windows and open one, then redo the change. |
 | **Settings changed on disk. Restart to use the current settings.** | Same, for settings. | Same. |
 | **Another window changed these settings. Review the current values and retry.** | Both changed the same setting. | Check the value and set it again. |
 | **Settings could not be read** | Damaged settings file. | **Reset settings** (keeps a backup). See [[Settings]]. |
@@ -90,6 +102,7 @@ Fix: **Settings → Handovers → Default CLI agent**: clear it, or enter a name
 | **Session not indexed yet** | Press **F5** and try again. |
 | **Sign in to Claude Code as … first.** | **Accounts…** → **Sign in to CLI**. |
 | **Timed out waiting for the handover window. The outcome is unknown…** | Look for the new tab before retrying. |
+| **Continue here** stopped with a reason and a saved file path | The handover is saved there. Fix what the reason says (a draft in the message box, a message sent after the handover was made, a full-screen view) and make it again, or paste the saved file into the chat. |
 | **A transcript record exceeds 48 MiB** | This session cannot be handed over. |
 | **Handover transcript exceeds 64 MiB** | Older version. Update the app. The current limit is 2 GiB. |
 

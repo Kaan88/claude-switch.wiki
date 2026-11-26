@@ -4,7 +4,7 @@
 
 | | Claude Code `/compact` | Claude Switch handover |
 | --- | --- | --- |
-| Where you continue | Same session | A **new** session |
+| Where you continue | Same session | The same tab after `/clear` (default), or a **new** tab |
 | Who writes the summary | Claude | An OpenCode model you choose |
 | Can you edit it first? | No | Yes |
 | Original conversation | Replaced in context by a summary | Left untouched |
@@ -27,18 +27,26 @@ The **Compact** chip in [[Chat view]] is Claude Code's `/compact`, not a handove
 4. Click **Make handover** (**Ctrl+Enter**).
 5. The first time for a provider, read **Allow this provider?** and confirm.
 6. **Review the text.** Edit it freely.
-7. Check the **New session name** and **Agent**.
-8. Click **Open in CLI**. A new tab opens in the same folder.
+7. Click **Continue here**. When a Claude Switch tab runs the session, Switch sends `/clear` in that tab, follows the tab to the new session and sends the handover as its first message, through the same checks as Chat. The old session is marked **Handed over** in its tab and in [[Sessions]].
+8. If no tab of this window runs the session, or you chose **A new tab** in Settings, the button reads **Open in CLI** and a new tab opens in the same folder (check the **New session name** and **Agent** first).
+
+Only the tab that continues switches to Chat. Your default for new tabs is kept. Once the first message has gone, Claude Code's own name follows with `/rename`.
+
+**When Continue here stops.** It never clears the session if you sent a message after the handover was made (it says to make the handover again), and never clears under a draft in the message box. A tab that shows Claude Code's full-screen view stops at once and says how to fix it (see Classic terminal view in [[Settings]]). A step that does not happen in time stops with the reason and the path of the saved file, so nothing is lost. A handover made in the middle of a turn misses the rest of that turn.
 
 You can also **Copy** it or **Save as…** a Markdown file. **Cancel** saves nothing. A model request times out after two minutes.
 
-The summary sections are short, and a long one can be cut off. Read them before you open.
+The summary sections are short. Long fields are cut at a line with a visible `[cut]`. Read them before you open.
+
+The summary has an **In flight and promised** section: jobs, workers and reviews still running, and what was promised when they report. The instructions section holds only rules still in force, **Files** leaves out temporary paths and keeps the 30 most recent, and the task list is marked as possibly out of date.
 
 ## Focus text
 
 Focus tells the summarizer what to stress, for example *"keep the open review findings"*. It changes emphasis only.
 
 The box may be filled in already: if Claude wrote a line starting with `/compact …` in the conversation, its text is used.
+
+If you give no focus, Switch picks one from the session on your computer: one for coordination (sessions run by agents), one for non-code work, or the default. The dialog says which was picked and lets you edit it; an edit makes it your own. You can change or reset the three texts in **Settings → Handovers** (**Default focus text**, **Focus for coordination**, **Focus for non-code work**, each with **Reset**).
 
 ## What is sent, and what is not
 
@@ -58,22 +66,24 @@ Two different settings are easy to mix up:
 
 | Setting | Meaning |
 | --- | --- |
-| **OpenCode model** (in the dialog) | Who **writes the summary**, e.g. `provider/model` |
-| **Agent** (in the dialog) / **Default CLI agent** (in Settings) | What the **new Claude Code chat starts as** |
+| **OpenCode model** (in the dialog) / **Summary written by** (in Settings) | Who **writes the summary**, e.g. `provider/model` |
+| **Agent** (in the dialog) / **New chat starts as** (in Settings) | What the **new Claude Code chat starts as** |
+
+When you continue in place, the tab keeps its agent; the agent applies only to a new tab.
 
 - **Default (Claude)** adds no agent. This is what most people want.
 - **Alt+A** opens the agent picker. It lists the account's agents, the project's `.claude/agents`, and plugin agents.
-- Set a default in **Settings → Handovers → Default CLI agent**. Leave it blank for plain Claude.
+- Set a default in **Settings → Handovers → New chat starts as**. It lists the agents your accounts really have, with **None (plain Claude)** first. An agent the target account lacks is skipped with a notice.
 - Changing the account in the dialog resets the agent to your default.
 - Agents work for the CLI only, not Desktop.
 
-**Careful:** the Settings field accepts any well-formed name. A model name there makes the new chat fail with `--agent '…' not found`. See [[Troubleshooting]].
+If an older setting still holds a wrong name, the new chat can fail with `--agent '…' not found`. See [[Troubleshooting]].
 
 ## The new session's name
 
-It is the old name plus ` · continued` (then ` · continued 2`, and so on). Edit it before opening (**Tab** moves to the field). One line, up to 200 characters.
+When a new tab opens, its name is the old name plus ` · continued` (then ` · continued 2`, and so on). Edit it before opening (**Tab** moves to the field). One line, up to 200 characters.
 
-The new session's row says **From** and the old name, and the Threads view links them (see [[Sessions]]).
+The new session's row says **From** and the old name, and the Threads view shows it as the continuation of the old one (see [[Sessions]]), also after continuing in place.
 
 ## Where the files are
 
@@ -96,10 +106,8 @@ With the plugin installed ([[Installing and updating]]):
 - First, make one handover in the app with the same provider, so consent and model are saved.
 - Only a **first** word starting with `agent:` sets the agent. Everything else is focus.
 - There is **no review step**. It makes the handover and opens it.
-- It opens in a **new Claude Switch window**, even if one is already open. Two windows can clash when saving names or settings. Close one when you are done (closing a window ends its tabs). See [[Troubleshooting]].
+- It continues in the tab that runs the session, as **Continue here** does. If there is none, it opens a tab beside it in the running Claude Switch window. Only when Switch is not running does it start it.
 - If it reports a timeout, look for the new tab **before** running it again.
-
-*Coming: opening it as a tab in the running window.*
 
 ## From a terminal
 
@@ -122,4 +130,6 @@ claude-switch compact --session latest --cwd . --as work --open --name "Weather 
 
 You must have given consent for the provider in the window first.
 
-*Coming: continuing in the same tab, and automatic handovers in place of auto-compact.*
+## Automatic handover
+
+**Settings → Handovers → Hand over automatically** has three choices: **Off**, **Ask first** and **Automatic**. It replaces Claude Code's own compaction in Claude Switch's own tabs (tabs started after you set it, same account). **When the context reaches** sets the point (after the turn ends). The handover continues in place, and the old chat is linked and marked handed over. If an automatic handover fails, Switch asks with the dialog the next time instead of leaving the session without compaction.

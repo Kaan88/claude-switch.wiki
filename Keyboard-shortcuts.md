@@ -36,14 +36,18 @@
 | Claude tab (Chat layout) | Ctrl+Shift+E | Open / close the terminal drawer |
 | Claude tab | Ctrl+Shift+K, then F6 | Switch Chat / Terminal |
 | Chat composer | Enter | Send, or queue during a turn |
-| Chat composer | Shift+Enter | New line (sent as a space) |
+| Chat composer | Shift+Enter | New line (kept when sent) |
 | Chat composer | ↑ first line / ↓ last line | Earlier / newer prompts |
 | Chat composer | Esc | Leave prompt history, draft restored |
+| Chat composer | Ctrl+R | Search earlier prompts (again: next match; Enter fills) |
+| Chat composer | @ | Complete a file path in the session folder |
+| Chat card | Esc button | Leave a menu, decline a question or permission prompt |
 | Chat composer | Ctrl+A, Ctrl+X, Ctrl+C | Select all, cut, copy |
 | Chat composer | Ctrl+V | Paste text, otherwise a picture |
 | Chat composer | Ctrl+Shift+V | Paste a picture |
 | Chat "/" list | ↑ / ↓, Tab, Enter | Choose, fill, run |
-| Conversation | Ctrl+A, Ctrl+C | Select all of one message, copy selection |
+| Text boxes | Drag, Shift+click, double-click, triple-click, right-click | Select, extend, word, all, Cut / Copy / Paste / Select all |
+| Conversation | Ctrl+A, Ctrl+C | Select all, copy selection (right-click also has Copy message and Copy as Markdown) |
 | Conversation | Esc | Close the preview or clear the selection |
 | Handover dialog | Ctrl+Enter | Make handover |
 | Handover review | Alt+A | Choose agent |

@@ -46,7 +46,9 @@ Rules:
 - **Related** (scroll down in the details pane) lists thread members and sessions with similar prompts. It works locally.
 - Pinned sessions come first.
 
-Threads only link what the app can prove, such as copies and handovers made from Claude Switch. Older handovers may not be linked.
+Threads only link what the app can prove, such as copies and handovers made from Claude Switch. A session that continues after `/clear`, compaction or `/resume` in a Switch tab is shown as the continuation of the old one. Older handovers may not be linked.
+
+A session that was handed over carries a **Handed over** mark (**Handed over · name** when the continuation has a name), in its tab and in the list.
 
 ## Names, topics, pins, hiding
 
@@ -89,7 +91,7 @@ Archived sessions still show up in search, marked **Archived**. To bring them ba
 
 **Archive ▾** → **Summary report…** (in the command palette: **Archive summary report…**) saves a Markdown file about your archived sessions. It contains conversation text, so treat it as private.
 
-Archive and Hide are separate marks.
+Archive and Hide are separate marks. The **Archived here** chip is Switch's own archive; Claude Desktop's is separate (below).
 
 **Claude Desktop has its own archive**, separate from this one. In Switch, "Archived" always means Switch's archive. Sessions archived in the desktop app are left out of the list unless **Settings → Sessions → Show sessions archived in the desktop app** is on; their details then say **Desktop archive: yes**. Unarchive them in the desktop app.
 

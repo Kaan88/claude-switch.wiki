@@ -2,13 +2,13 @@
 
 Open with the **⋯** menu → **Settings…**.
 
-Changes apply at once. In the category list use **↑ / ↓**; **Tab** enters the page; **Esc** closes. The window remembers the last page while it runs.
+Changes apply at once. Switching pages fades quickly (instant with Reduce motion). In the category list use **↑ / ↓**; **Tab** enters the page; **Esc** closes. The window remembers the last page while it runs.
 
 ## Appearance
 
 | Setting | What it does |
 | --- | --- |
-| Theme | System, Light or Dark. Windows high contrast wins. |
+| Theme | System, Light or Dark. Windows high contrast wins. Dark and light palettes (such as Neutral, Near black, Warm, Paper, Cool, High contrast) are chosen from swatches. |
 | Window backdrop | Off, Mica or Acrylic. Needs Windows 11 22H2 or later. |
 | Accent source | Theme, System or Custom accent colour. |
 | Window accent | The colour used when Accent source is Custom. |
@@ -30,12 +30,15 @@ Changes apply at once. In the category list use **↑ / ↓**; **Tab** enters th
 | Terminal text | Custom text colour, adjusted if needed to stay readable. |
 | Terminal accent | Selection, cursor and active tab mark. |
 
+A colour picker has **Apply** and **Cancel**: Enter or a click outside applies the colour, Esc restores the old one.
+
 ## Sessions
 
 | Setting | What it does |
 | --- | --- |
 | Open CLI sessions in a tab of this window | Off: they open in a separate console window. |
-| Show sessions archived in the desktop app | Claude Desktop's own archive. Switch's Archive is separate. Off by default; when on, those sessions are listed dimmed and their details say **Desktop archive: yes**. |
+| Classic terminal view for Claude tabs | On by default, for new tabs. Claude Code then uses its classic renderer, so Chat can send, also in a fresh chat. Turn it off only if you want Claude Code's full-screen view, in which Chat cannot send. |
+| Show sessions archived in the desktop app | Claude Desktop's own archive. Switch's own archive is the **Archived here** chip. Off by default; when on, those sessions are listed dimmed and their details say **Desktop archive: yes**. |
 | Show sessions started by tools | Shows sessions made by tools and subagents, not by you. |
 | Show hidden | Shows hidden sessions and folders, and the Hidden filter. |
 | Background session alerts | Toast and mark, Mark only, or Off. |
@@ -52,9 +55,18 @@ Claude Switch's own archive is separate: use the **Archived here** chip. See [[S
 
 ## Handovers
 
+Rows appear in this order.
+
 | Setting | What it does |
 | --- | --- |
-| Default CLI agent | Agent the new chat starts as. Blank = plain Claude. This is **not** the model that writes the summary. |
+| Where it continues | **This tab** (default): `/clear`, then the handover as the first message. **A new tab**: a new tab opens as before. |
+| Summary written by | The OpenCode model that writes the handover. |
+| Default focus text | Used when you give no focus. Edit it; **Reset** restores the built-in text. |
+| Focus for coordination | Used for sessions run by agents. Same editing and **Reset**. |
+| Focus for non-code work | Used for sessions with no code edits. Same editing and **Reset**. |
+| New chat starts as | The agent a new tab starts as (**None (plain Claude)** first). New tabs only; a tab that continues keeps its agent. |
+| Hand over automatically | **Off**, **Ask first** or **Automatic**, instead of Claude Code's compaction. Tabs started from now on, same account. |
+| When the context reaches | The point for the automatic handover, after the turn ends. |
 | OpenCode provider consents → Forget consents | The app asks again before sending to any provider. |
 
 ## OpenCode
@@ -86,4 +98,4 @@ To restore: close the app, keep a copy of the new `config.json`, and rename your
 - Folder default account and app: **Change** in a session's details
 - Chat or Terminal layout: the switch on the tab strip
 
-*Coming: more themes, font choices, and quick-command settings for Chat.*
+*Coming: font choices.*

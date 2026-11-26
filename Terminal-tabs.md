@@ -17,7 +17,11 @@ To use separate console windows instead: **Settings → Sessions**, turn off **O
 
 - Closing a tab whose program is still running asks first. Closing it **ends** the program.
 - When a program ends, the tab stays and shows **(ended)**. Press **Enter** to close it.
-- **A tab rename is only a label.** It is lost on restart. It does not rename the session. To rename the session, use **F2** in [[Sessions]]. *Coming: tab renames that rename the session.*
+- **Renaming a tab that runs a Claude session renames the session** (list, search, restored tabs). At an idle prompt, Claude Code's own name follows with `/rename`. A plain terminal tab keeps a label-only rename, lost on restart.
+
+## Classic terminal view
+
+New Claude tabs start Claude Code with its classic renderer (**Settings → Sessions → Classic terminal view for Claude tabs**, on by default). Chat needs it to send. Handover tabs get it too. Tabs already open keep what they had. If a tab shows Claude Code's full-screen view, type `/tui default` there, or turn the setting on and open a new tab.
 
 ## Keys
 
@@ -81,4 +85,5 @@ Detection reads the transcript, the terminal bell and English permission prompts
 **Settings → Terminal → Reopen terminal tabs on startup**: **Ask** (default), **Always**, **Never**.
 
 - Only Claude sessions are reopened. Shell tabs and screen text are not saved.
+- With two Claude Switch windows open, the second one does not save its tabs when it closes while the first still runs. A second window that closes last, after the first has gone, saves its own tabs (when it has any) so they come back next time.
 - The usual warnings and refusals still apply. Sessions that cannot be opened are listed.
