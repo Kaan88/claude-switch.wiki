@@ -87,7 +87,7 @@ Archiving takes old sessions out of the normal views. Nothing is moved or delete
 
 Archived sessions still show up in search, marked **Archived**. To bring them back, click the **Archived here** chip, select rows (**Ctrl+click** or **Space**), then **Archive ▾** → **Unarchive selection**. There is also **Unarchive all…**.
 
-**Summary report…** saves a Markdown file about your archived sessions. It contains conversation text, so treat it as private.
+**Archive ▾** → **Summary report…** (in the command palette: **Archive summary report…**) saves a Markdown file about your archived sessions. It contains conversation text, so treat it as private.
 
 Archive and Hide are separate marks.
 
