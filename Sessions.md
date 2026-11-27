@@ -33,6 +33,21 @@ Rules:
 
 **Enter** opens the selected result. **Esc** clears and cancels.
 
+## Search by meaning
+
+Finds a session by what it was about, for example *"where we fixed push"*. It is **off by default**. Turn it on in **Settings → Sessions → Search and group by meaning**, and pick the **Model**: Claude Haiku through the CLI, or an OpenCode model (**List models** fills the choices).
+
+1. Command palette → **Summarize sessions for search by meaning…**. The app asks first, naming the model, the number of sessions and what is sent.
+2. Search as usual. The list now also matches the summaries, on your computer. Details shows the summary as **About**.
+
+- **What is sent:** the same excerpts as **Suggest names** (the first and up to three recent prompts, 500 characters each), plus the subjects already in use. Hidden sessions are left out.
+- A run covers at most 100 sessions, newest first. A session is sent again only when its prompts change. A run uses some of the model's usage.
+- **Ask about past sessions…** (command palette) answers a question. After you confirm, it sends your question and the kept summaries, keywords and subjects of up to 200 sessions, not your prompts or folders. The answer lists sessions you can open. The same question over the same summaries is answered from the saved answer.
+- In **Topics**, **By meaning** groups sessions by subject, across projects.
+- Summaries are kept in `meaning.json` with your settings. **Forget** in Settings removes them.
+
+A model writes the summaries and answers, so check what they say.
+
 ## How is the list grouped?
 
 | View | What you get |
@@ -40,7 +55,7 @@ Rules:
 | **Recent** | All folders together, newest first, under date headings. |
 | **Projects** | One group per repository, worktrees included. **Group by: Project / Folder** switches to plain folders. |
 | **Threads** | A session and its continuations, folded under the newest one. Click **N earlier**, or use **← / →**. |
-| **Topics** | Grouped by your topic labels. Appears once any session has one. |
+| **Topics** | Grouped by your topic labels. Appears once any session has one, or once search by meaning has a subject for one. |
 
 - **Sittings** (a button in Recent) brackets work on the same project that was close together (within 30 minutes, same day).
 - **Related** (scroll down in the details pane) lists thread members and sessions with similar prompts. It works locally.
@@ -59,13 +74,13 @@ Right-click a session. None of these change the transcript.
 | Rename | **F2**. Clear the field to get the original title back. |
 | Set a topic | **Set topic…** (up to 3 words; blank removes it) |
 | Pin / unpin | **Ctrl+D** |
-| Hide a session | **Delete**. The notice offers **Undo**. |
+| Hide a session | **Delete** key. The notice offers **Undo**. |
 | Hide a folder | **Hide folder** |
 | Unhide later | **Settings → Sessions → Show hidden**, then right-click → Unhide |
 
 The same menu copies the session id or folder path, and reveals the transcript in Explorer.
 
-Hidden sessions are not deleted.
+Hidden sessions are not deleted. To delete one, see below.
 
 ## Suggest names
 
@@ -95,6 +110,22 @@ Archive and Hide are separate marks. The **Archived here** chip is Switch's own 
 
 **Claude Desktop has its own archive**, separate from this one. In Switch, "Archived" always means Switch's archive. Sessions archived in the desktop app are left out of the list unless **Settings → Sessions → Show sessions archived in the desktop app** is on; their details then say **Desktop archive: yes**. Unarchive them in the desktop app.
 
+## Delete a session
+
+Right-click → **Delete session…** (after **Archive session…**). The session's transcript and its own folder (subagents, tool results) go to the Windows **Recycle Bin**, and its Claude Switch name, pin and other marks and its summary are removed. In the confirmation, **Delete** is not the default button, so **Enter** cancels.
+
+- It is greyed, with the reason, while the session is **running**, **open in a tab** or **pinned**. This is checked again when you press **Delete**.
+- Claude Desktop's own record is left alone, so the desktop app may still list the session. The confirmation says so.
+- If the drive has no Recycle Bin, or the file is too large for it, Windows asks before deleting for good.
+- The **Delete** key does not do this. It still only hides.
+
+Two ways delete the original after you have moved on:
+
+- Right-click → **Open a copy, then delete the original…**. The copy opens as the selected account. The original is deleted once Claude Code has written the copy's transcript, normally with your first message there. If the copy's tab ends first, the original is kept.
+- In a handover, tick **Delete the original session afterwards**. See [[Handover and compact]].
+
+If a check fails at that point, the original is kept and a notice says why.
+
 ## How do I open a session?
 
 | Action | Result |
@@ -103,6 +134,7 @@ Archive and Hide are separate marks. The **Archived here** chip is Switch's own 
 | **Open as…** | Pick account and CLI or Desktop. |
 | **Open a copy** | A new session that starts with the same history. The original is untouched. |
 | **Compact and open…** | A handover. See [[Handover and compact]]. |
+| **Open a copy, then delete the original…** | A copy, then the original goes to the Recycle Bin (see above). |
 
 **Folder default:** opening or starting a session remembers the account and app for that folder. Use **Change** in the details pane to edit or clear it.
 
@@ -118,5 +150,3 @@ Archive and Hide are separate marks. The **Archived here** chip is Switch's own 
 - **Desktop hand-off:** a bar says **Desktop handoff pending**. The app cannot confirm which Desktop profile received the session.
 
 More in [[Troubleshooting]].
-
-*Coming: searching and grouping sessions by meaning.*

@@ -30,6 +30,7 @@
 | Terminal | Ctrl+Shift+C | Copy |
 | Terminal | Ctrl+C | Copy if text is selected, else send Ctrl+C |
 | Terminal | Ctrl+V / Ctrl+Shift+V | Paste |
+| Claude tab (terminal) | Shift+Enter | New line without sending |
 | Terminal | Shift+Page Up / Down | Scroll back / forward |
 | Ended tab | Enter | Close tab |
 | Claude tab (Terminal layout) | Ctrl+Shift+E | Show / hide Session view |
@@ -42,6 +43,7 @@
 | Chat composer | Ctrl+R | Search earlier prompts (again: next match; Enter fills) |
 | Chat composer | @ | Complete a file path in the session folder |
 | Chat card | Esc button | Leave a menu, decline a question or permission prompt |
+| Question card with several questions | Enter in the text field | Next question; on the last, submit |
 | Chat composer | Ctrl+A, Ctrl+X, Ctrl+C | Select all, cut, copy |
 | Chat composer | Ctrl+V | Paste text, otherwise a picture |
 | Chat composer | Ctrl+Shift+V | Paste a picture |
@@ -51,12 +53,22 @@
 | Conversation | Esc | Close the preview or clear the selection |
 | Handover dialog | Ctrl+Enter | Make handover |
 | Handover review | Alt+A | Choose agent |
+| Handover review | Alt+D | Tick / untick Delete the original session afterwards |
 | Handover review | Tab | Move to / from the session name |
 | Name review | Tab | Move between title and topic |
 | Settings | ↑ / ↓, Tab, Esc | Category, enter page, close |
 | Dialogs | Enter / Esc | Highlighted button / cancel |
 
-**Mouse:** middle-click closes a tab. Right-click a session, folder or tab for its menu.
+**Mouse:** middle-click closes a tab. Right-click a session, folder or tab for its menu. Right-click a prompt you typed in the conversation for **Rewind to here…**.
+
+**Mouse in a terminal:**
+
+| Action | Effect |
+| --- | --- |
+| Drag, double-click, triple-click, Alt+drag | Select text, a word, a line, a block |
+| Right-click | Copy the selection and clear it; with none, paste |
+| Shift+drag, Shift+right-click | The same, when the program is using the mouse (Shift+right-click copies as one line) |
+| Shift+wheel | Keep the wheel for the app's scrollback |
 
 **Inside a terminal**, other keys go to the program. Ctrl+K and Ctrl+digits are Claude Code's there.
 

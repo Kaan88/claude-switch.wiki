@@ -1,6 +1,6 @@
 # Claude Switch user guide
 
-Claude Switch is a small Windows app for people who use Claude Code every day. It lists the Claude Code sessions on your computer, with their folders, and opens one with a click. It can open them as different Claude accounts, in a terminal tab, a chat layout, or the Claude desktop app. It can also make a *handover*: a short summary that starts a fresh session. It is early software, Windows only, and not made by Anthropic.
+Claude Switch is a small Windows app for people who use Claude Code every day. It lists the Claude Code sessions on your computer, with their folders, and opens one with a click. It can open them as different Claude accounts, in a terminal tab, a chat layout, or the Claude desktop app. It can also run OpenCode in a tab. It can also make a *handover*: a short summary that starts a fresh session. It is early software, Windows only, and not made by Anthropic.
 
 You do not need to learn all of it. Start with the five minutes below.
 
@@ -25,11 +25,11 @@ Three things that save confusion:
 | --- | --- |
 | Install, update or remove the app | [[Installing and updating]] |
 | Add a second account, sign in, check my usage | [[Accounts and usage]] |
-| Find, group, pin, archive or open sessions | [[Sessions]] |
-| Work with tabs, copy and paste, background shells | [[Terminal tabs]] |
+| Find, group, pin, archive, delete or open sessions | [[Sessions]] |
+| Work with tabs, OpenCode tabs, copy and paste, background shells | [[Terminal tabs]] |
 | Write messages in the chat layout, attach pictures | [[Chat view]] |
 | Start fresh without losing the thread | [[Handover and compact]] |
-| Know what a setting does | [[Settings]] |
+| Know what a setting does, or make your own theme | [[Settings]] |
 | Look up a key | [[Keyboard shortcuts]] |
 | Understand an error message | [[Troubleshooting]] |
 
@@ -43,4 +43,5 @@ Claude Switch has no telemetry. These things do use the network:
 
 - **Show usage** (on by default) reads each account's login token and asks Anthropic for your usage. See [[Accounts and usage]].
 - **Suggest names** and **handovers** send parts of a conversation, only after you confirm. See [[Sessions]] and [[Handover and compact]].
-- Claude Code and Claude Desktop use their own connections, as always.
+- **Search by meaning** (off by default) sends excerpts of your prompts, or your question with the kept summaries, only after you confirm. See [[Sessions]].
+- Claude Code, Claude Desktop and OpenCode in a tab use their own connections, as always.

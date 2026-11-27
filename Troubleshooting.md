@@ -18,6 +18,7 @@ Your draft is kept in all these cases.
 | **Close the CLI menu in the terminal before sending.** | A menu is open. | Finish it or press Esc there. |
 | **Answer Claude's request above.** / **Answer Claude's question above.** | A permission, plan or question card is waiting in the chat. | Answer it on the card. |
 | **Choose in Claude Code's menu above, or open the terminal.** | A menu card is showing. | Choose there, or press **Esc** on the card. |
+| **Close Claude Code's panel above to send.** | A read-only panel (such as `/usage`) is open. | Press **Close (Esc)** on the card, or finish in the terminal. |
 | **Answer the permission question in the terminal.** | Chat cannot read this prompt safely (for example a subagent may be asking, or two calls wait at once), so it shows **Open terminal** instead of choices. | Answer it there. Nothing overrides this. |
 | **Waiting for your answer in the terminal** | A tool or question is pending (or a tool is just slow). | Check the terminal. |
 | **The terminal rang its bell. Check the terminal.** | Claude Code wants attention. | Look there. |
@@ -46,7 +47,15 @@ Your draft is kept in all these cases.
 
 ### When Chat leaves a prompt to the terminal
 
-Chat answers permission, plan, question and menu prompts with cards. When it cannot read a prompt safely, the card has **Open terminal** and no choices: click it and answer in the terminal. This is on purpose. It happens with a subagent that may be asking, two pending tool calls, a question with several parts, a menu without numbered rows, and prompts that look different from what Chat expects. Chat was not tried against every Claude Code version, so a new wording can land here. Nothing is answered unless you click.
+Chat answers permission, plan, question and menu prompts with cards. When it cannot read a prompt safely, the card has **Open terminal** and no choices: click it and answer in the terminal. This is on purpose. It happens with a subagent that may be asking, two pending tool calls, and prompts or forms that look different from what Chat expects. Chat was not tried against every Claude Code version, so a new wording can land here. Nothing is answered unless you click.
+
+### Rewind
+
+| Message | Fix |
+| --- | --- |
+| **Claude Code is not at an idle, empty prompt, so nothing was sent…** | Wait for the turn to end and clear the input line. |
+| **The terminal's rewind list does not show this prompt…** / **… shows a later prompt the same way…** | Rewind in the terminal. |
+| The conversation still shows the later messages | Expected. Claude Code keeps them in the transcript. |
 
 ## Opening a session
 
@@ -93,6 +102,8 @@ Fix: **Settings → Handovers → New chat starts as**: choose **None (plain Cla
 
 | Message | Fix |
 | --- | --- |
+| `/switch-compact` fails and rejects `--background` | The `claude-switch` on your `PATH` is older than 0.1.2. Install 0.1.2, then check `where.exe claude-switch`. |
+| **Could not read the transcript.** on a large session | An older `claude-switch` can do this. Update it, as above. |
 | **OpenCode executable not found.** | Install OpenCode, or set `OPENCODE_EXE` to its full path and restart. |
 | **OpenCode did not list any models.** | Set up a provider in OpenCode. Then **Refresh models**. |
 | **OpenCode did not complete the summary.** / **returned no assistant text** / **returned a tool event in text-only mode** | Try again or pick another model. |
@@ -105,6 +116,16 @@ Fix: **Settings → Handovers → New chat starts as**: choose **None (plain Cla
 | **Continue here** stopped with a reason and a saved file path | The handover is saved there. Fix what the reason says (a draft in the message box, a message sent after the handover was made, a full-screen view) and make it again, or paste the saved file into the chat. |
 | **A transcript record exceeds 48 MiB** | This session cannot be handed over. |
 | **Handover transcript exceeds 64 MiB** | Older version. Update the app. The current limit is 2 GiB. |
+
+## Delete, search by meaning, OpenCode
+
+| Problem | Fix |
+| --- | --- |
+| **Delete session…** is greyed | The session is running, open in a tab or pinned. Close it or unpin it. |
+| The original was not deleted after a copy or handover | If a notice appeared, it says why. A copy's original waits until the copy's transcript is written. |
+| **Search by meaning is off** | Turn on **Settings → Sessions → Search and group by meaning**. |
+| **Ask about past sessions…** says to summarize first | Run **Summarize sessions for search by meaning…**. |
+| A reopened OpenCode tab shows another session | It uses `--continue`: the folder's last OpenCode session. |
 
 ## Usage
 
@@ -120,6 +141,8 @@ See the table in [[Accounts and usage]]. After signing in outside the app, click
 | A file link in chat does nothing | Only existing files in the session folder, or ones Claude wrote, are links. |
 | **This file exceeds the 1 MiB preview limit.** / **is not UTF-8** | **Open in editor**. |
 | An extra account's Desktop stays at sign-in | Use email sign-in. See [[Accounts and usage]]. |
+| Dim text has darker patches on a transparent terminal | Known limit. Raise **Background opacity**. |
+| Your own themes disappeared | A version older than 0.1.2 that shares your settings can drop them when it saves appearance changes. Use one version, and keep an **Export file…** copy. |
 
 ## Still stuck?
 

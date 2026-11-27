@@ -5,7 +5,7 @@
 - Windows.
 - The **Claude Code CLI** as a native `claude.exe` on your `PATH`. An install that only has `claude.cmd` or `claude.bat` is not supported.
 - Optional: the **Claude desktop app**, if you want to open sessions there.
-- Optional: **OpenCode**, if you want handovers. See [[Handover and compact]].
+- Optional: **OpenCode**, if you want handovers ([[Handover and compact]]) or OpenCode tabs ([[Terminal tabs]]).
 
 Check the CLI in a terminal:
 
@@ -34,6 +34,8 @@ A standalone `claude-switch.exe` is also published. If you use it, put it on you
 3. Start the app again.
 
 The version is under the **⋯** menu → **About**.
+
+**If you use the plugin:** `/switch-compact` from 0.1.2 needs Claude Switch 0.1.2 or later. Install the app update, and check that the `claude-switch` on your `PATH` (`where.exe claude-switch`) is the new one. A standalone or self-built copy has to be replaced by hand. Update your copy of the repository too, so the plugin matches.
 
 ## Uninstall
 

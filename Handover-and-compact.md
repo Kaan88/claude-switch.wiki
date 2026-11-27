@@ -4,7 +4,7 @@
 
 | | Claude Code `/compact` | Claude Switch handover |
 | --- | --- | --- |
-| Where you continue | Same session | The same tab after `/clear` (default), or a **new** tab |
+| Where you continue | Same session | The same tab after `/clear` (default), a **new** tab, or OpenCode |
 | Who writes the summary | Claude | An OpenCode model you choose |
 | Can you edit it first? | No | Yes |
 | Original conversation | Replaced in context by a summary | Left untouched |
@@ -29,6 +29,11 @@ The **Compact** chip in [[Chat view]] is Claude Code's `/compact`, not a handove
 6. **Review the text.** Edit it freely.
 7. Click **Continue here**. When a Claude Switch tab runs the session, Switch sends `/clear` in that tab, follows the tab to the new session and sends the handover as its first message, through the same checks as Chat. The old session is marked **Handed over** in its tab and in [[Sessions]].
 8. If no tab of this window runs the session, or you chose **A new tab** in Settings, the button reads **Open in CLI** and a new tab opens in the same folder (check the **New session name** and **Agent** first).
+
+At the review step you can also:
+
+- Click **In OpenCode** to continue there instead. A new OpenCode tab opens in the session's folder, beside its tab, with the handover as its first prompt. A very long text, or one starting with `-`, is replaced by a request to read the saved file; OpenCode may ask permission to read it. The Claude session is left as it is. See OpenCode tabs in [[Terminal tabs]].
+- Tick **Delete the original session afterwards** (**Alt+D**). It is off every time. It moves the original to the **Recycle Bin**, only after the handover has started successfully, with the same checks as **Delete session…** (see [[Sessions]]). A session that is pinned, running or open in a tab is kept, with a notice. So if a new tab opens while the original is still open, the original stays until you close its tab and delete it yourself.
 
 Only the tab that continues switches to Chat. Your default for new tabs is kept. Once the first message has gone, Claude Code's own name follows with `/rename`.
 
@@ -106,8 +111,12 @@ With the plugin installed ([[Installing and updating]]):
 - First, make one handover in the app with the same provider, so consent and model are saved.
 - Only a **first** word starting with `agent:` sets the agent. Everything else is focus.
 - There is **no review step**. It makes the handover and opens it.
+- It **runs in the background**. The chat gets one line and its turn ends there, so the old session does not carry on.
 - It continues in the tab that runs the session, as **Continue here** does. If there is none, it opens a tab beside it in the running Claude Switch window. Only when Switch is not running does it start it.
-- If it reports a timeout, look for the new tab **before** running it again.
+- If it fails, Claude Switch shows a notice, or a message box when no window is open.
+- If the line says the handover may have started, check Claude Switch **before** running it again.
+- It needs Claude Switch **0.1.2** or later. An older `claude-switch` on `PATH` refuses it.
+- It never deletes the original.
 
 ## From a terminal
 
@@ -126,10 +135,11 @@ claude-switch compact --session latest --cwd . --as work --open --name "Weather 
 | `--print` | Print Markdown only (the default) |
 | `--save` | Also keep a local copy |
 | `--open` | Save and start the new session |
+| `--background` | With `--open`: return at once; Claude Switch shows the result |
 | `--agent <name>`, `--name <title>` | Only with `--open` |
 
 You must have given consent for the provider in the window first.
 
 ## Automatic handover
 
-**Settings → Handovers → Hand over automatically** has three choices: **Off**, **Ask first** and **Automatic**. It replaces Claude Code's own compaction in Claude Switch's own tabs (tabs started after you set it, same account). **When the context reaches** sets the point (after the turn ends). The handover continues in place, and the old chat is linked and marked handed over. If an automatic handover fails, Switch asks with the dialog the next time instead of leaving the session without compaction.
+**Settings → Handovers → Hand over automatically** has three choices: **Off**, **Ask first** and **Automatic**. It replaces Claude Code's own compaction in Claude Switch's own tabs (tabs started after you set it, same account). **When the context reaches** sets the point (after the turn ends). The handover continues in place, and the old chat is linked and marked handed over. It never deletes the original. If an automatic handover fails, Switch asks with the dialog the next time instead of leaving the session without compaction.
