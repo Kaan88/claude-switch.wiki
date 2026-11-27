@@ -101,3 +101,5 @@ Detection reads the transcript, the terminal bell and English permission prompts
 - Claude sessions and running OpenCode tabs are reopened (see OpenCode tabs above). Shell tabs and screen text are not saved.
 - With two Claude Switch windows open, the second one does not save its tabs when it closes while the first still runs. A second window that closes last, after the first has gone, saves its own tabs (when it has any) so they come back next time.
 - The usual warnings and refusals still apply. Sessions that cannot be opened are listed.
+
+The window also remembers its normal size and position, even when you quit maximized. If the saved place is no longer on any screen, it opens centred on the main one.
