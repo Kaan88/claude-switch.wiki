@@ -4,23 +4,24 @@ Find the message with your browser's search (**Ctrl+F**). Newer or older version
 
 ## Chat will not send
 
-Your draft is kept in all these cases.
+**On 0.1.2, Chat refused nearly every message** (also pictures, slash commands and the Mode chip), typically when the app was started from the Start menu. This is fixed in 0.1.3: install it ([[Installing and updating]]).
+
+From 0.1.3, a message that only has to wait (a running turn, a prompt still being drawn) is **held** and goes out by itself, with **Send now** and **Cancel**. See [[Chat view]]. Your draft is kept in the cases below.
 
 | Message | Cause | Fix |
 | --- | --- | --- |
-| **The terminal is showing a full-screen view. Return to the CLI prompt first.** | A full-screen program is open, or Claude Code uses its full-screen renderer. | Close the full-screen view. For the renderer: type `/tui default` in the terminal (`/tui` alone shows which is active), or turn on **Settings → Sessions → Classic terminal view for Claude tabs** and open a new tab. |
+| **The terminal is showing a full-screen view. Return to the CLI prompt first.** / **Claude Code is drawing its full-screen view…** | A full-screen program is open, or Claude Code uses its full-screen renderer. | Close the full-screen view. For the renderer: type `/tui default` in the terminal (`/tui` alone shows which is active), or turn on **Settings → Sessions → Classic terminal view for Claude tabs** and open a new tab. |
 | **The current session could not be verified. Check the terminal.** | Most often a brand-new session: no transcript exists until the first message. | Type the first message in the terminal. If it persists, close the tab and reopen the session. |
 | **Session changed in the terminal. Reopen the session to attach its transcript.** | The tab could not follow `/clear`, `/resume` or similar to the new session. (Normally it follows by itself.) | Use the Terminal layout, or close the tab and open the new session from Sessions. |
-| **No quiet, empty Claude Code prompt is visible. Check the terminal.** | A command (chip or `/`) needs an idle, empty prompt. | Wait a moment. Clear the input line or close any menu in the terminal. Try again, or type the command there. |
-| **Open the terminal to check** | The app cannot tell that Claude is ready (common right after resuming). | Look at the terminal. If ready, **Send anyway**. |
+| **No quiet, empty Claude Code prompt is visible. Check the terminal.** | A command (chip or `/`) needs an idle, empty prompt, and none appeared in time. | Clear the input line or close any menu in the terminal. Try again, or type the command there. |
 | **The CLI input line already contains text or an attachment.** | Something is typed in the terminal. | Send or delete it there. |
 | **The CLI input line is not visibly empty.** | Same, during **Send now**. | Wait, or use the terminal. |
 | **Close the CLI menu in the terminal before sending.** | A menu is open. | Finish it or press Esc there. |
 | **Answer Claude's request above.** / **Answer Claude's question above.** | A permission, plan or question card is waiting in the chat. | Answer it on the card. |
 | **Choose in Claude Code's menu above, or open the terminal.** | A menu card is showing. | Choose there, or press **Esc** on the card. |
 | **Close Claude Code's panel above to send.** | A read-only panel (such as `/usage`) is open. | Press **Close (Esc)** on the card, or finish in the terminal. |
-| **Answer the permission question in the terminal.** | Chat cannot read this prompt safely (for example a subagent may be asking, or two calls wait at once), so it shows **Open terminal** instead of choices. | Answer it there. Nothing overrides this. |
-| **Waiting for your answer in the terminal** | A tool or question is pending (or a tool is just slow). | Check the terminal. |
+| **Answer the permission question in the terminal.** | Chat cannot answer this prompt safely. | Answer it there. Nothing overrides this. |
+| **Claude Code may be waiting for your answer in the terminal.** | The terminal went silent with nothing Chat can read (or a tool is just slow). The drawer opens. | Check the terminal. |
 | **The terminal rang its bell. Check the terminal.** | Claude Code wants attention. | Look there. |
 | **Claude Code commands are shown in the terminal.** | A command's result is in the terminal. | Finish there. |
 | **Bracketed paste is unavailable.** | The program cannot take pasted text safely now. | Type in the terminal. |
@@ -29,6 +30,8 @@ Your draft is kept in all these cases.
 | **Queue paused while the terminal has focus.** | You are in the drawer. | Click the composer. |
 | **Queue cancelled by terminal input or layout change. Draft kept.** | You typed in the terminal or switched layout. | Send or queue again. |
 | **The session changed or ended. The queue was cancelled; draft kept.** | As it says. | Check the terminal, then resend. |
+| **Claude Code put your last message back on its input…** | You stopped before Claude answered, and Chat did not clear it (your box holds a draft, or clearing failed). | Send or clear it in the terminal, then send your draft. |
+| **…check that its input is empty before you send.** | Your message came back to the box, but Claude Code kept drawing. | Look at the terminal's input line first. |
 | **Claude Code has ended.** | The program exited. | Close the tab and open the session again. |
 | **The draft has unsupported control characters.** | Hidden characters in pasted text. | Delete and retype that part. |
 | **Remove attachments before running a slash command.** | Commands take no attachments. | Click **×** on each. |
@@ -39,15 +42,24 @@ Your draft is kept in all these cases.
 | --- | --- |
 | **Input is already in the CLI. Use Press Enter…** | Click **Press Enter**. Do not resend. |
 | **Staged input not confirmed.** | Check the terminal. Press Enter will not paste again. |
-| **Command did not appear on the CLI input line** / **Command not submitted.** | Check the input line in the terminal, remove leftovers, retry. |
+| **The command did not appear on the CLI input line** / **Command not submitted.** | Check the input line in the terminal, remove leftovers, retry. |
+| **The message did not appear on the CLI input line, so Enter was not pressed.** / **Message not submitted.** | Check the input line in the terminal and remove leftovers, then retry. |
 | **No image marker yet.** / **Image send interrupted.** | The CLI may already hold the picture. Remove it in the terminal, then retry. |
 | **The clipboard changed.** | Paste the picture into Chat again. |
 | **No empty CLI input line for the picture.** | Clear the input line in the terminal. |
 | **Claude Code did not report a model / effort change.** | Check the terminal. |
 
-### When Chat leaves a prompt to the terminal
+### What still needs the terminal
 
-Chat answers permission, plan, question and menu prompts with cards. When it cannot read a prompt safely, the card has **Open terminal** and no choices: click it and answer in the terminal. This is on purpose. It happens with a subagent that may be asking, two pending tool calls, and prompts or forms that look different from what Chat expects. Chat was not tried against every Claude Code version, so a new wording can land here. Nothing is answered unless you click.
+- Text you typed on Claude Code's input line: Chat will not delete it.
+- A permission prompt Chat cannot show whole (taller than the terminal, or a line that does not fit the card). Also declining with a comment a prompt from a subagent or from several calls made at once.
+- Changing a permission rule (the `/permissions` tabs are read-only in Chat), and a blocked call Chat cannot show whole.
+- A dialog Chat does not recognise (the drawer opens by itself after a few silent seconds).
+- Claude Code's full-screen view, or another full-screen program.
+- A session whose identity could not be verified.
+- A card step the screen did not follow in time. The card says which and offers **Open terminal**.
+
+Nothing is answered unless you click. Chat was not tried against every Claude Code version, so a new wording after a Claude Code update can land here. If it does, [open an issue](https://github.com/Kaan88/claude-switch/issues) and give your Claude Code version.
 
 ### Rewind
 
@@ -113,6 +125,8 @@ Fix: **Settings → Handovers → New chat starts as**: choose **None (plain Cla
 | **Session not indexed yet** | Press **F5** and try again. |
 | **Sign in to Claude Code as … first.** | **Accounts…** → **Sign in to CLI**. |
 | **Timed out waiting for the handover window. The outcome is unknown…** | Look for the new tab before retrying. |
+| The handover dialog closed and nothing opened yet | It is being written. See the strip above the [[Sessions]] list; the review opens when it is ready. |
+| **Handover failed** in that strip | Read the reason, then **Retry**. |
 | **Continue here** stopped with a reason and a saved file path | The handover is saved there. Fix what the reason says (a draft in the message box, a message sent after the handover was made, a full-screen view) and make it again, or paste the saved file into the chat. |
 | **A transcript record exceeds 48 MiB** | This session cannot be handed over. |
 | **Handover transcript exceeds 64 MiB** | Older version. Update the app. The current limit is 2 GiB. |

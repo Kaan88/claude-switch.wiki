@@ -10,6 +10,7 @@
 | Terminal, Chat | Ctrl+Shift+P | Quick switcher |
 | Quick switcher | ↑ / ↓, Enter, Ctrl+Enter, Esc | Move, open, open as another account, close |
 | Sessions | Ctrl+N | New session |
+| New session, folder field | ↑ / ↓, Page Up / Down, Enter | Move in Recent folders, pick |
 | Sessions | Ctrl+F | Search sessions |
 | Sessions | Ctrl+Shift+F | Search in conversations on / off |
 | Sessions | F5 | Refresh |
@@ -45,18 +46,24 @@
 | Chat card | Esc button | Leave a menu, decline a question or permission prompt |
 | Question card with several questions | Enter in the text field | Next question; on the last, submit |
 | Chat composer | Ctrl+A, Ctrl+X, Ctrl+C | Select all, cut, copy |
+| Chat composer | Ctrl+Z | Undo |
+| Chat composer | Ctrl+Y or Ctrl+Shift+Z | Redo |
+| Chat composer, handover text | Ctrl+← / → (with Shift: select) | Move by word |
+| Chat composer, handover text | Ctrl+Backspace / Ctrl+Delete | Remove the previous / next word |
 | Chat composer | Ctrl+V | Paste text, otherwise a picture |
 | Chat composer | Ctrl+Shift+V | Paste a picture |
 | Chat "/" list | ↑ / ↓, Tab, Enter | Choose, fill, run |
-| Text boxes | Drag, Shift+click, double-click, triple-click, right-click | Select, extend, word, all, Cut / Copy / Paste / Select all |
+| Text boxes | Drag, Shift+click, double-click, triple-click, right-click | Select, extend, word, all, Cut / Copy / Paste / Select all (the Chat box adds Undo / Redo) |
 | Conversation | Ctrl+A, Ctrl+C | Select all, copy selection (right-click also has Copy message and Copy as Markdown) |
 | Conversation | Esc | Close the preview or clear the selection |
 | Handover dialog | Ctrl+Enter | Make handover |
+| Handover review | Tab, or click in the text | Start editing |
 | Handover review | Alt+A | Choose agent |
 | Handover review | Alt+D | Tick / untick Delete the original session afterwards |
 | Handover review | Tab | Move to / from the session name |
 | Name review | Tab | Move between title and topic |
 | Settings | ↑ / ↓, Tab, Esc | Category, enter page, close |
+| Settings | Hold Space | Peek at the window (when the focused item does not use Space) |
 | Dialogs | Enter / Esc | Highlighted button / cancel |
 
 **Mouse:** middle-click closes a tab. Right-click a session, folder or tab for its menu. Right-click a prompt you typed in the conversation for **Rewind to here…**.

@@ -25,8 +25,8 @@ The **Compact** chip in [[Chat view]] is Claude Code's `/compact`, not a handove
 2. Pick the **OpenCode model** (the summarizer) and **Open as** (the account).
 3. Optional: edit **Focus**.
 4. Click **Make handover** (**Ctrl+Enter**).
-5. The first time for a provider, read **Allow this provider?** and confirm.
-6. **Review the text.** Edit it freely.
+5. The first time for a provider, read **Allow this provider?** and confirm (**Allow and make handover**).
+6. The dialog closes and the handover is written in the background, so you can carry on. The **Review handover** window opens by itself when it is ready. **Review the text.** Edit it freely.
 7. Click **Continue here**. When a Claude Switch tab runs the session, Switch sends `/clear` in that tab, follows the tab to the new session and sends the handover as its first message, through the same checks as Chat. The old session is marked **Handed over** in its tab and in [[Sessions]].
 8. If no tab of this window runs the session, or you chose **A new tab** in Settings, the button reads **Open in CLI** and a new tab opens in the same folder (check the **New session name** and **Agent** first).
 
@@ -39,11 +39,19 @@ Only the tab that continues switches to Chat. Your default for new tabs is kept.
 
 **When Continue here stops.** It never clears the session if you sent a message after the handover was made (it says to make the handover again), and never clears under a draft in the message box. A tab that shows Claude Code's full-screen view stops at once and says how to fix it (see Classic terminal view in [[Settings]]). A step that does not happen in time stops with the reason and the path of the saved file, so nothing is lost. A handover made in the middle of a turn misses the rest of that turn.
 
-You can also **Copy** it or **Save as…** a Markdown file. **Cancel** saves nothing. A model request times out after two minutes.
+You can also **Copy** it or **Save as…** a Markdown file (in a narrow window both are under **More ▾**). **Cancel** saves nothing. A model request times out after two minutes.
 
 The summary sections are short. Long fields are cut at a line with a visible `[cut]`. Read them before you open.
 
 The summary has an **In flight and promised** section: jobs, workers and reviews still running, and what was promised when they report. The instructions section holds only rules still in force, **Files** leaves out temporary paths and keeps the 30 most recent, and the task list is marked as possibly out of date.
+
+## While it is being written
+
+- You can have several handovers being written at once, one per session.
+- The review waits until no dialog or menu is open and you have stopped typing for a moment, and ignores keys already on their way. To edit, click in its text, or press **Tab**.
+- If the window is not in front, its taskbar button flashes (if it is hidden in the notification area, a notice says the handover is ready).
+- A strip above the [[Sessions]] list shows **Writing handover** (with **Cancel**), **Handover failed** (with the reason and **Retry**) and **Handover ready** for a review you closed without acting on it (**Review**, or **✕** to discard it). The session's details show the same.
+- Closing the app asks first while a handover is being written or waiting to be opened. A review you have not opened or saved is lost when the app closes.
 
 ## Focus text
 

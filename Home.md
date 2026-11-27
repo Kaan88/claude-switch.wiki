@@ -16,7 +16,7 @@ You do not need to learn all of it. Start with the five minutes below.
 Three things that save confusion:
 
 - **A running session is not opened twice.** That would lose messages. Use **Open a copy** instead.
-- **When Chat will not send**, it says why. Look in the terminal (**Ctrl+Shift+E**). In a brand-new session, type the first message in the terminal.
+- **A message Chat cannot send yet** is held and goes out by itself. When Chat refuses one, it says why; look in the terminal (**Ctrl+Shift+E**). In a brand-new session, type the first message in the terminal.
 - **Lost?** **Ctrl+K** on the Sessions tab (**Ctrl+Shift+K** in a terminal) opens the command palette.
 
 ## Which page do I need?

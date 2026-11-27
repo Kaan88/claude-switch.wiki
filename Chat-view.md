@@ -8,28 +8,41 @@ Switch with **Chat** / **Terminal** at the right of the tab strip, or **Ctrl+Shi
 
 - **New tabs use Claude Code's classic terminal view**, so Chat can send from the first message. This is **Settings → Sessions → Classic terminal view for Claude tabs** (on by default, for new tabs). If a tab shows Claude Code's full-screen view, Chat refuses to send and tells you to type `/tui default` or turn that setting on and open a new tab.
 - **Chat answers most prompts for you.** Permission questions, Claude's questions, plans and Claude Code's menus show as cards in the chat (see below).
-- **Some things are left to the terminal.** A card that Chat cannot read safely shows **Open terminal** instead of choices. That happens for a permission prompt while a subagent may be asking, for two tool calls waiting at once, and for any prompt that does not match what Chat expects. Answer it in the terminal.
+- **A message that has to wait is held, not refused.** It goes out by itself when Claude Code is ready (see below).
+- **Some things still need the terminal.** The list is in [[Troubleshooting]].
 - **After `/clear`, compaction or `/resume`** the tab follows Claude Code to the new session by itself. If it cannot, Chat says so; close the tab and open the session from [[Sessions]].
-- **Chat is cautious.** When it is not sure Claude is ready, it keeps your draft and tells you why. Nothing is lost.
-- Chat was not tried against every Claude Code version. Where the screen looks different from what Chat expects, it leaves the prompt to the terminal.
+- Chat reads Claude Code's screen, and was not tried against every Claude Code version. Where the screen looks different from what Chat expects, it leaves the prompt to the terminal.
+- **Chat refused nearly everything in 0.1.2?** That is fixed in 0.1.3. Install it ([[Installing and updating]]).
 
 ## Cards: permission, plan, question, menu
 
 When Claude needs you, a card appears in the conversation. The line at the bottom says **Waiting for your approval** or **Waiting for your answer**.
 
 - **Permission card:** shows the tool call (command, file and changes, MCP server and tool) and the terminal's own choices. Click a choice. Nothing is pre-selected and nothing is answered without your click.
+- **Prompts from subagents, or from several tool calls made at once:** the card shows the prompt as Claude Code draws it: the tool, whose call it is (for example "from the general-purpose agent"), the command or file, the question and its choices. Scroll a long one: the choices can be clicked only once you have seen all of it. If the prompt changes in the terminal, nothing is approved and the card shows the new one. To decline with a comment here, use **Open terminal**.
 - **Plan card:** a finished plan shows as Markdown in the conversation and is approved from a card with the terminal's own choices.
-- **Question card:** one single-choice question is answered with one click. You can type your own answer or choose **Chat about this**.
-- **Several questions, or checkboxes:** the card shows one question at a time, with **Back**, **Next** and **Submit**. Nothing reaches the terminal until you press **Submit**. Chat then fills in Claude Code's form key by key, checking the screen before each one. If anything differs, it stops, says why and leaves the rest to the terminal. A typed answer cannot start with a digit.
+- **Question card:** shows Claude's question while it waits, with its choices and their descriptions. One single-choice question is answered with one click. You can also choose **Chat about this**.
+- **Your own answer:** type it in the card's field. Chat types it on Claude Code's "Type something" row and confirms only once the screen shows exactly that text. It cannot start with a digit.
+- **Several questions, or checkboxes:** the card shows a form's pages, with a field for your own answer, and its review before you submit. Chat checks the screen before each key. If anything differs, it stops, says why and leaves the rest to the terminal.
 - **Menu card:** Claude Code's menus, pickers and dialogs (such as the `/model` picker) show as a card with their choices.
 - **Claude Code panel:** a screen with nothing to choose, such as `/usage` (with its usage bars), shows read-only with **Close (Esc)**, or **Open terminal** if Esc is not offered. Close it before you send.
 - **Esc** on a card leaves the menu or declines the question or permission prompt.
 - To decline with a comment, use the choice that lets you tell Claude what to do, or the comment field if the prompt offers one.
-- While a card waits, sends are refused ("Answer Claude's question above.", "Answer Claude's request above.", "Choose in Claude Code's menu above, or open the terminal."). A card answers ahead of a queued draft, which stays queued until the card's keys have gone.
+- While a card waits, sends are refused ("Answer Claude's question above.", "Answer Claude's request above.", "Choose in Claude Code's menu above, or open the terminal."). A card answers ahead of a held draft, which stays held until the card's keys have gone.
 - Using the terminal while a card is sending its keys stops it before the next one.
 - Chat never presses **Shift+Tab** at a prompt, and a menu that only looks like a permission prompt is left to the terminal.
 
 Prefer to answer in the terminal? Turn off **Settings → Chat → Answer menus from the chat**. Menus, pickers, plans and permission prompts then stay in the terminal. Claude's questions keep their cards.
+
+## Denied tool calls
+
+A tool call that was refused says so in the conversation instead of "failed": **blocked by auto mode**, **denied by a rule** or **you said no**. Open the row to see why.
+
+A card under the conversation counts the denials since your last message and lists what was denied and why. It never blocks sending.
+
+- **Review blocked calls…** opens Claude Code's own list of calls auto mode blocked (`/permissions`) as a card. Choose a call to see its command, then **Approve** or **Retry now**, and apply with the button below (such as **Approve 1 blocked**). Approving adds no rule. After an approval nothing runs until your next message; a retry starts at once, and auto mode checks it again.
+- A rule's denial stays until the rule changes (**Open /permissions**). Chat shows the rules read-only; change them in the terminal.
+- **Ask Claude to retry** only puts a sentence in the message box. Nothing is sent.
 
 ## Rewind to an earlier prompt
 
@@ -49,7 +62,7 @@ Chat opens Claude Code's own rewind list, finds that prompt, and then **asks you
 
 The terminal sits under the chat. Open or close it with **Ctrl+Shift+E** or **Terminal ▴**. Drag the bar above it to resize.
 
-It opens by itself when Claude seems to need you: a long-pending tool, a bell, or the program ending. That is a hint, not proof. A slow tool can look the same. It stays closed while a card can answer.
+It opens by itself for what Chat cannot read: for example when the terminal stays silent for a few seconds and Chat sees no prompt or card it understands, or when the program ends. That is a hint, not proof. It stays closed while a card can answer.
 
 Click the composer again to leave the drawer.
 
@@ -63,42 +76,49 @@ Click the composer again to leave the drawer.
 | **Ctrl+R** | Searches your earlier prompts (**Ctrl+R** again for the next match, **Enter** fills the draft) |
 | **↑** on the first line, **↓** on the last | Earlier / newer prompts, including ones typed in the terminal |
 | **Esc**, or **↓** past the newest | Get your draft back |
+| **Ctrl+Z** / **Ctrl+Y** or **Ctrl+Shift+Z** | Undo / redo |
+| **Ctrl+← / →** (add **Shift** to select) | Move by word |
+| **Ctrl+Backspace** / **Ctrl+Delete** | Remove the word before / after the cursor |
 
-**Line breaks are kept.** A message of several lines is sent once Claude Code shows it on its input line. Tabs are still sent as spaces.
+**Line breaks are kept.** A message of several lines is sent once Claude Code shows it on its input line (Chat waits up to 5 seconds). Tabs are still sent as spaces.
 
 The box is three lines tall and grows with your text, up to about 40% of the view.
 
 When Claude Code suggests your next prompt (the grey text in the terminal), a **chip** with it appears. Click it to fill the draft.
 
-Right-click the box for Cut, Copy, Paste, Select all. You can also select with the mouse: drag, Shift+click, double-click a word, triple-click all.
+Right-click the box for Undo, Redo, Cut, Copy, Paste, Select all. Typing is undone a word at a time; a paste, a cut or a recalled prompt is one step. Sending a message clears the undo history. You can also select with the mouse: drag, Shift+click, double-click a word, triple-click all.
 
-## Queue, Send now, Stop
+## Held messages, Send now, Stop
 
-While a turn runs, **Send** becomes **Queue**.
+While a turn runs, **Send** becomes **Queue**. A message is also held when Claude Code is still drawing its prompt, a command is printing, or a new chat is not ready yet.
 
-- The draft is locked until it is sent or you cancel.
-- It is sent when the turn ends and the prompt is visibly empty, also from a background tab.
-- **Send now** tries during the turn, if the prompt is empty.
+- The draft (text and attachments) is locked until it is sent or you cancel.
+- It goes out by itself once Claude Code's input is idle and empty, also from a background tab.
+- **Send now** sends during the turn, if the input is empty. If Chat cannot read the prompt at all, it sends anyway, because you asked.
 - **Cancel** unlocks the draft and sends nothing.
 - Typing in the terminal cancels the queue.
 - The queue pauses while the window is minimised or a dialog is open.
 
 **Stop** sends Esc to Claude Code, once per turn. It is greyed or ignored when the app cannot verify a running turn; press Esc in the terminal then.
 
-## Why a send was refused
+**Stopped before Claude answered?** Claude Code puts your message back on its own input line. Chat clears it there and puts the text back in the message box (paste a picture again). If your box already holds a draft, Chat leaves the message in the terminal and says so: send or clear it there, then send your draft.
 
-The reason stays in the composer until its cause goes away.
+## When a send is refused
+
+Chat decides from the terminal screen whether Claude Code is ready: an empty, quiet input with no working line. Resuming a session, stopping with Esc or typing a command in the terminal needs no extra step from you.
+
+Refused outright are things that waiting cannot fix. The reason stays in the composer, and your draft is kept.
 
 | Message | Do this |
 | --- | --- |
-| **Open the terminal to check** | Look at the terminal. If Claude is clearly ready, press **Send anyway**. |
-| **Answer the permission question in the terminal.** | Answer it there. |
-| **Waiting for your answer in the terminal** | A tool or question is waiting. Look there. |
+| **The CLI input line already contains text or an attachment.** | Send or clear it in the terminal. Chat will not delete what you typed there. |
+| **Answer Claude's request above.** / **Answer Claude's question above.** | Answer on the card. |
+| **Answer the permission question in the terminal.** | Answer it there. Nothing overrides this. |
 | **The current session could not be verified. Check the terminal.** | New session: send the first message in the terminal. |
-| **The terminal is showing a full-screen view.** | Type `/tui default` in the terminal. |
-| **The CLI input line already contains text or an attachment.** | Clear or send it in the terminal. |
+| **The terminal is showing a full-screen view.** | Close it, or type `/tui default` in the terminal. |
+| **Claude Code has ended.** | Close the tab and open the session again. |
 
-**Send anyway** and **Send now** never override a recognised permission question or a pending tool. All messages: [[Troubleshooting]].
+All messages: [[Troubleshooting]].
 
 If you see **Press Enter**, your text reached Claude Code but was not submitted. Pressing it retries only the Enter key. It never pastes twice.
 
@@ -132,7 +152,7 @@ Type `/` in an empty box, or click **/ …**.
 - **↑ / ↓** choose, **Tab** fills, **Enter** runs, **★** pins.
 - The list is a local preview. Claude Code decides what really exists.
 
-A command only runs when no turn is running and the prompt is quiet and empty. Remove attachments first.
+A command only runs when no turn is running and the prompt is quiet and empty. If the prompt is not quiet yet, Chat waits up to three seconds and then runs it. Remove attachments first.
 
 The output of a slash command, and of a shell command you started with `!` in the terminal, shows in the conversation. Longer output is a card under its row that you can fold. Claude Code's menus show as cards, and slash commands do not open the terminal drawer.
 
@@ -142,7 +162,7 @@ The output of a slash command, and of a shell command you started with `!` in th
 - **Ctrl+V** pastes text if there is any, otherwise a picture. **Ctrl+Shift+V** pastes the picture.
 - A picture shows as a thumbnail in the box. Files show as chips; **×** removes one.
 
-For a picture, Chat first sends it and waits (up to 4 seconds) for `[Image #…]` on Claude's input line. Only then does it send your text. If you see **No image marker yet**, check the terminal: it may already hold the picture. Remove it there before you retry.
+For a picture, Chat first sends it and waits (up to 20 seconds) for `[Image #…]` on Claude's input line. Only then does it send your text. If you see **No image marker yet**, check the terminal: it may already hold the picture. Remove it there before you retry.
 
 If you copy something else before sending, paste the picture again.
 
@@ -163,7 +183,7 @@ Background MCP tasks appear in **Shells** with their status, running time and re
 ## Reading
 
 - **Load earlier** shows older messages. **Jump to latest** follows new ones again.
-- While Claude works, a line at the bottom shows its status, with **Stop**.
+- While Claude works, a line at the bottom shows its status, with **Stop**. While a card waits, it says **Waiting for your answer** or **Waiting for your approval** instead.
 - Click a tool row to expand it. Long runs of tool calls start collapsed. Failed calls stand out.
 - **Settings → Sessions → Chat reading width** sets the width of the conversation: Narrow, Medium, Wide or Full.
 - Scrollbars show while you scroll or hover, then fade.

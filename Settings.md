@@ -2,14 +2,18 @@
 
 Open with the **⋯** menu → **Settings…**.
 
-Changes apply at once. Switching pages fades quickly (instant with Reduce motion). In the category list use **↑ / ↓**; **Tab** enters the page; **Esc** closes. The window remembers the last page while it runs.
+Changes apply at once.
+
+**Peek** (the eye at the top right of every page) shows the window without Settings, with your changes applied. Hold it with the mouse, or hold **Space** when what has focus does not use Space (such as the category list). Let go and Settings returns where you were. Clicks and keys do nothing while you peek.
+
+Switching pages fades quickly (instant with Reduce motion). In the category list use **↑ / ↓**; **Tab** enters the page; **Esc** closes. The window remembers the last page while it runs.
 
 ## Appearance
 
 | Setting | What it does |
 | --- | --- |
 | Theme | System, Light or Dark. Windows high contrast wins. |
-| Dark palette / Light palette | Chosen from named swatches, such as Neutral, Near black, Warm, Paper, Cool or High contrast. Your own themes appear here too. |
+| Dark palette / Light palette | Chosen from a grid of small preview cards, such as Neutral, Near black, Warm, Paper, Cool or High contrast. Your own themes appear here too. |
 | Window backdrop | Off, Mica or Acrylic. Needs Windows 11 22H2 or later. |
 | Accent source | Theme, System or Custom accent colour. |
 | Window accent | The colour used when Accent source is Custom. |
@@ -26,7 +30,7 @@ Changes apply at once. Switching pages fades quickly (instant with Reduce motion
 
 | Setting | What it does |
 | --- | --- |
-| Terminal colours | Colour preset. Automatic follows the theme. |
+| Terminal colours | Colour preset, shown as preview cards. Automatic follows the theme. |
 | Terminal font size | 9–24 px. |
 | Cursor | Block, Bar or Underline, unless the program sets its own. |
 | Blink | Blinking cursor. |

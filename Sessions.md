@@ -17,6 +17,8 @@ It shows sessions from both the CLI and the desktop app. Press **F5** or the rel
 
 **Filters:** the chips **All**, **Running**, **Waiting**, **Pinned**, **Unseen**. **Hidden** appears if Show hidden is on. **Archived here** appears if you have archived something in Switch.
 
+A handover that is being written, has failed or is ready to review shows in a strip between the filters and the list. See [[Handover and compact]].
+
 **Waiting is a guess** from the transcript. It does not promise that Claude is ready, and it cannot see permission questions.
 
 ## How do I search inside conversations?
@@ -139,6 +141,8 @@ If a check fails at that point, the original is kept and a notice says why.
 **Folder default:** opening or starting a session remembers the account and app for that folder. Use **Change** in the details pane to edit or clear it.
 
 **New session:** **Ctrl+N**. Choose a folder, an account, and CLI or Desktop.
+
+**Recent folders** in that dialog is a scrolling list of up to 200 folders, newest activity first, with the last-active time. Type in the folder field to filter it. **↑ / ↓** and **Page Up / Down** move into the list (**Home** and **End** work there), **Enter** picks, and the next **Enter** starts. It leaves out archived and hidden sessions, sessions started by tools (while the list hides them), folders that no longer exist, temporary folders and Git worktrees. You can still type or browse to any folder.
 
 **The details pane** also shows the last messages and **Conversation size** (turns, tool calls, pictures, subagents, tokens). Figures marked **about** are estimates.
 
