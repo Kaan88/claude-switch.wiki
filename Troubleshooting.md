@@ -14,8 +14,8 @@ From 0.1.3, a message that only has to wait (a running turn, a prompt still bein
 | **The current session could not be verified. Check the terminal.** | Most often a brand-new session: no transcript exists until the first message. | Type the first message in the terminal. If it persists, close the tab and reopen the session. |
 | **Session changed in the terminal. Reopen the session to attach its transcript.** | The tab could not follow `/clear`, `/resume` or similar to the new session. (Normally it follows by itself.) | Use the Terminal layout, or close the tab and open the new session from Sessions. |
 | **No quiet, empty Claude Code prompt is visible. Check the terminal.** | A command (chip or `/`) needs an idle, empty prompt, and none appeared in time. | Clear the input line or close any menu in the terminal. Try again, or type the command there. |
-| **The CLI input line already contains text or an attachment.** | Something is typed in the terminal. | Send or delete it there. |
-| **The CLI input line is not visibly empty.** | Same, during **Send now**. | Wait, or use the terminal. |
+| **The CLI input line already contains text or an attachment.** | Something is typed in the terminal. From 0.1.4 a normal send is held instead, and goes once the input reads empty; typing in the terminal cancels the hold (draft kept). | Send or delete it there, then send again. |
+| **The CLI input line is not visibly empty.** | Same, during **Send now** with nothing queued. From 0.1.4 a queued message waits instead (*Sends as soon as Claude Code's input reads empty.*). | Wait, or use the terminal. If the input looks empty to you, see *Screen reports* below. |
 | **Close the CLI menu in the terminal before sending.** | A menu is open. | Finish it or press Esc there. |
 | **Answer Claude's request above.** / **Answer Claude's question above.** | A permission, plan or question card is waiting in the chat. | Answer it on the card. |
 | **Choose in Claude Code's menu above, or open the terminal.** | A menu card is showing. | Choose there, or press **Esc** on the card. |
@@ -26,7 +26,7 @@ From 0.1.3, a message that only has to wait (a running turn, a prompt still bein
 | **Claude Code commands are shown in the terminal.** | A command's result is in the terminal. | Finish there. |
 | **Bracketed paste is unavailable.** | The program cannot take pasted text safely now. | Type in the terminal. |
 | **A turn is running. Use Queue to send after it ends.** | Claude is busy. | Queue, or wait. |
-| **A turn is running. Wait for it to finish before running this command.** | Commands need an idle prompt. | Wait, or Stop. |
+| **A turn is running. Wait for it to finish before running this command.** | Commands need an idle prompt. On 0.1.3 this also came after `/model` with nothing running, so the effort could not be changed: fixed in 0.1.4. | Wait, or Stop. |
 | **Queue paused while the terminal has focus.** | You are in the drawer. | Click the composer. |
 | **Queue cancelled by terminal input or layout change. Draft kept.** | You typed in the terminal or switched layout. | Send or queue again. |
 | **The session changed or ended. The queue was cancelled; draft kept.** | As it says. | Check the terminal, then resend. |
@@ -35,6 +35,12 @@ From 0.1.3, a message that only has to wait (a running turn, a prompt still bein
 | **Claude Code has ended.** | The program exited. | Close the tab and open the session again. |
 | **The draft has unsupported control characters.** | Hidden characters in pasted text. | Delete and retype that part. |
 | **Remove attachments before running a slash command.** | Commands take no attachments. | Click **×** on each. |
+
+### Screen reports
+
+From 0.1.4, when Chat cannot send because of what it read on the screen (*not visibly empty*, *already contains text*, *No quiet, empty Claude Code prompt*, *Close the CLI menu*), or says *Claude Code may be waiting for your answer in the terminal*, it keeps what it read: the terminal screen (`screen-….ansi`) and a note of why (`screen-….txt`) in `%APPDATA%\claude-switch\screen-reports`. They stay on your computer; the newest 20 are kept, at most one a minute per tab.
+
+If Chat refused while the terminal looked fine to you, attach the newest pair to a bug report. **Look at them first**: the screen holds your conversation's text.
 
 ### Text or pictures stuck half-way
 

@@ -90,11 +90,11 @@ Right-click the box for Undo, Redo, Cut, Copy, Paste, Select all. Typing is undo
 
 ## Held messages, Send now, Stop
 
-While a turn runs, **Send** becomes **Queue**. A message is also held when Claude Code is still drawing its prompt, a command is printing, or a new chat is not ready yet.
+While a turn runs, **Send** becomes **Queue**. A message is also held when Claude Code is still drawing its prompt, a command is printing, a new chat is not ready yet, or (from 0.1.4) Claude Code's input still holds text. Chat never clears that text.
 
 - The draft (text and attachments) is locked until it is sent or you cancel.
 - It goes out by itself once Claude Code's input is idle and empty, also from a background tab.
-- **Send now** sends during the turn, if the input is empty. If Chat cannot read the prompt at all, it sends anyway, because you asked.
+- **Send now** sends during the turn. If the input does not read empty yet, the message waits and goes as soon as it does (*Sends as soon as Claude Code's input reads empty.*). If Chat cannot read the prompt at all, it sends anyway, because you asked.
 - **Cancel** unlocks the draft and sends nothing.
 - Typing in the terminal cancels the queue.
 - The queue pauses while the window is minimised or a dialog is open.
@@ -111,7 +111,7 @@ Refused outright are things that waiting cannot fix. The reason stays in the com
 
 | Message | Do this |
 | --- | --- |
-| **The CLI input line already contains text or an attachment.** | Send or clear it in the terminal. Chat will not delete what you typed there. |
+| **The CLI input line already contains text or an attachment.** | Shown for **Send anyway**; a normal send is held instead. Send or clear the text in the terminal (Chat will not delete what you typed there), then send again. |
 | **Answer Claude's request above.** / **Answer Claude's question above.** | Answer on the card. |
 | **Answer the permission question in the terminal.** | Answer it there. Nothing overrides this. |
 | **The current session could not be verified. Check the terminal.** | New session: send the first message in the terminal. |
