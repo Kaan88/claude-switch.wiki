@@ -24,7 +24,7 @@ When Claude needs you, a card appears in the conversation. The line at the botto
 - **Question card:** shows Claude's question while it waits, with its choices and their descriptions. One single-choice question is answered with one click. You can also choose **Chat about this**.
 - **Your own answer:** type it in the card's field. Chat types it on Claude Code's "Type something" row and confirms only once the screen shows exactly that text. It cannot start with a digit.
 - **Several questions, or checkboxes:** the card shows a form's pages, with a field for your own answer, and its review before you submit. Chat checks the screen before each key. If anything differs, it stops, says why and leaves the rest to the terminal.
-- **Menu card:** Claude Code's menus, pickers and dialogs (such as the `/model` picker) show as a card with their choices.
+- **Menu card:** Claude Code's menus, pickers and dialogs (such as the `/model` picker) show as a card with their choices. From 0.1.4 this includes the question whether you trust a new folder.
 - **Claude Code panel:** a screen with nothing to choose, such as `/usage` (with its usage bars), shows read-only with **Close (Esc)**, or **Open terminal** if Esc is not offered. Close it before you send.
 - **Esc** on a card leaves the menu or declines the question or permission prompt.
 - To decline with a comment, use the choice that lets you tell Claude what to do, or the comment field if the prompt offers one.

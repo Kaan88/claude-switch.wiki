@@ -4,7 +4,8 @@
 
 - The **first account** is the Claude Code and Claude Desktop setup you already have.
 - Each **extra account** gets its own folders and its own sign-ins.
-- Extra accounts **share** with the first one: transcripts and memory, skills, agents, plugins, MCP server files, `settings.json`, `CLAUDE.md` and keybindings. So every account sees the same sessions.
+- Extra accounts **share** with the first one: transcripts and memory, skills, agents, plugins, MCP server files, `CLAUDE.md` and keybindings. So every account sees the same sessions.
+- **Claude Code's settings** (`settings.json`, and a few `/config` preferences such as Chrome by default) are kept the same in every account by copying, from 0.1.4. A change made in one account, such as `/model`, reaches the others before the next launch and when the app starts. When several changed, the **master** account's wins. Replaced files are backed up in `%APPDATA%\claude-switch\settings-backups`. Before 0.1.4 `settings.json` was a link, which Claude Code broke whenever it saved the file, so accounts drifted apart.
 - Logins and running-session records are never shared.
 - MCP servers set at user level are copied once, when an extra account has no `.claude.json` yet.
 
@@ -34,6 +35,7 @@ In **Accounts…**:
 - **Remove** takes the account off the list. Its folders and logins stay on disk. The first account cannot be removed.
 - **Shared with the first account:** lists what is linked. If something says **Not linked yet**, click **Link now**.
 - *"… is this account's own and is left alone."* means that account has its own copy of that file or folder. The app does not overwrite it.
+- **Claude Code settings:** each account says whether it is the master, shares, or keeps its own. **Make master** makes its settings win when several accounts changed at once. **Keep own** stops sharing for that account; **Share** starts again. The settings themselves are in **Settings → Claude Code**.
 
 ## How do I open Claude Desktop as an account?
 

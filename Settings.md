@@ -77,6 +77,18 @@ See [[Sessions]].
 | Chips and own commands → Restore defaults | Resets the two rows above. |
 | Answer menus from the chat | On by default. Off: menus, pickers, plans and permission prompts are answered in the terminal. |
 
+## Claude Code
+
+Claude Code's own settings, saved in the master account and shared with every account that shares settings (see [[Accounts and usage]]).
+
+| Setting | What it does |
+| --- | --- |
+| Model | Claude Code's default model: its own default, Opus, Sonnet or Haiku (a value saved elsewhere is shown as it is). |
+| Effort | The default effort, or the model's own. |
+| Permission mode | Claude Code's default, Manual (ask before changes), Accept edits, Plan or Auto. |
+| Theme | Claude Code's terminal theme. |
+| Chrome by default, Auto-compact, Verbose output | `/config` switches; they apply to new sessions. |
+
 ## Usage
 
 | Setting | What it does |

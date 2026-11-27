@@ -137,10 +137,12 @@ If a check fails at that point, the original is kept and a notice says why.
 | **Open a copy** | A new session that starts with the same history. The original is untouched. |
 | **Compact and open…** | A handover. See [[Handover and compact]]. |
 | **Open a copy, then delete the original…** | A copy, then the original goes to the Recycle Bin (see above). |
+| **Continue in another folder…** | Pick a folder; the session resumes there. Claude Code writes on into the same transcript, and the app lists the session under the new folder from then on. Close the session first if it is open. |
+| **Open working folder** | The session's folder in Explorer (also in a tab's right-click menu). |
 
 **Folder default:** opening or starting a session remembers the account and app for that folder. Use **Change** in the details pane to edit or clear it.
 
-**New session:** **Ctrl+N**. Choose a folder, an account, and CLI or Desktop.
+**New session:** **Ctrl+N**. Choose a folder, an account, and CLI or Desktop. A folder that does not exist is offered to be created: press **Start** again. A folder Claude Code has not seen before asks whether you trust it; in Chat that question is a card with **Yes, I trust this folder** and **No, exit**.
 
 **Recent folders** in that dialog is a scrolling list of up to 200 folders, newest activity first, with the last-active time. Type in the folder field to filter it. **↑ / ↓** and **Page Up / Down** move into the list (**Home** and **End** work there), **Enter** picks, and the next **Enter** starts. It leaves out archived and hidden sessions, sessions started by tools (while the list hides them), folders that no longer exist, temporary folders and Git worktrees. You can still type or browse to any folder.
 
