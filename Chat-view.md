@@ -46,12 +46,20 @@ A card under the conversation counts the denials since your last message and lis
 
 ## Rewind to an earlier prompt
 
-Right-click a prompt you typed → **Rewind to here…**. Claude Code must be idle with an empty prompt.
+Point at a prompt you typed and click **Rewind** under it, or right-click it → **Rewind to here…**. Claude Code must be idle with an empty prompt. Not offered while a subagent's conversation is shown.
 
 Chat opens Claude Code's own rewind list, finds that prompt, and then **asks you** what to restore, with Claude Code's choices (such as the conversation, the code, or both). Nothing is chosen for you; **Cancel** backs out. The screen is checked before every key. If something does not match, Chat stops and says why; finish in the terminal.
 
 - Not offered on slash commands.
 - **Chat still shows the later messages** after a rewind. Claude Code does not remove them from the transcript.
+
+## Copy and Branch under messages
+
+From 0.1.6, pointing at your message or at the last answer of a turn shows a row of buttons under it (the newest answer always has it):
+
+- **Copy**: the message as shown.
+- **Rewind** (under your own prompts): as above.
+- **Branch**: a new session that goes on from a copy of the conversation cut at that message. From your message it keeps Claude's whole answer to it; from an answer it ends with that answer. The original session is not touched. Branch is offered only where a turn ended, never mid-turn and not while a subagent is shown. A branch has no file backups for rewinding code changes made before the cut.
 
 ## Background work
 
@@ -90,7 +98,9 @@ Right-click the box for Undo, Redo, Cut, Copy, Paste, Select all. Typing is undo
 
 ## Held messages, Send now, Stop
 
-While a turn runs, **Send** becomes **Queue**. A message is also held when Claude Code is still drawing its prompt, a command is printing, a new chat is not ready yet, or (from 0.1.4) Claude Code's input still holds text. Chat never clears that text.
+**Message Claude while it works (from 0.1.6):** while a turn runs, **Send** types your message into Claude Code's input, as typing in the terminal does, and Claude Code hands it to Claude inside the running turn. The box is free for the next message at once. Your message shows in the conversation, and so does Claude's reply, also when Claude Code shows it as an update line ("· summary"). If Claude Code's input does not read empty, the message is held instead, as below.
+
+A message is held when Claude Code is still drawing its prompt, a command is printing, a new chat is not ready yet, or (from 0.1.4) Claude Code's input still holds text. Chat never clears that text.
 
 - The draft (text and attachments) is locked until it is sent or you cancel.
 - It goes out by itself once Claude Code's input is idle and empty, also from a background tab.
@@ -189,7 +199,7 @@ Background MCP tasks appear in **Shells** with their status, running time and re
 - Scrollbars show while you scroll or hover, then fade.
 - Pictures, including screenshots from tools, show as captioned thumbnails. Click to enlarge. A picture that cannot be shown says why.
 - Claude's readable thinking shows as a collapsed **Thought** row. Hook messages and errors, Stop hook feedback, CLAUDE.md files loaded on demand, session recaps and Claude Code's warnings show as small rows you can expand.
-- **Selecting and copying:** drag across messages, then **Ctrl+C**, or right-click for **Copy**, **Select all**, **Copy message** and **Copy as Markdown** (and, on a prompt you typed, **Rewind to here…**). Code blocks have a **Copy** button. **Esc** clears the selection. The same works in the Session view.
+- **Selecting and copying:** drag across messages (or double-click a word and drag on to select by words; triple-click for rows), then **Ctrl+C** (it copies the conversation's selection when the message box has none), or right-click for **Copy**, **Select all**, **Copy message** and **Copy as Markdown** (and, on a prompt you typed, **Rewind to here…**). Code blocks have a **Copy** button. **Esc** clears the selection. The same works in the Session view.
 
 ## Markdown side panel
 

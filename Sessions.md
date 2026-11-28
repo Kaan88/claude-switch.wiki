@@ -6,7 +6,7 @@ It shows sessions from both the CLI and the desktop app. Press **F5** or the rel
 
 ## How do I find a session?
 
-**Just type.** The search matches your local name, the original title, the last prompt and the folder. **Ctrl+F** jumps to the search box. **Esc** clears it.
+**Just type.** The search matches your local name, the original title, the last prompt and the folder. A session id (or the first 8 characters of one), or a pasted `claude --resume <id>` line, finds that session first, under **Session id**, even when it is hidden or archived. **Ctrl+F** jumps to the search box. **Esc** clears it.
 
 **Quick switcher:** **Ctrl+P** (in a terminal tab: **Ctrl+Shift+P**). Type a few letters, then:
 

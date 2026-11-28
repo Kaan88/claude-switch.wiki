@@ -37,7 +37,8 @@
 | Claude tab (Terminal layout) | Ctrl+Shift+E | Show / hide Session view |
 | Claude tab (Chat layout) | Ctrl+Shift+E | Open / close the terminal drawer |
 | Claude tab | Ctrl+Shift+K, then F6 | Switch Chat / Terminal |
-| Chat composer | Enter | Send, or queue during a turn |
+| Chat composer | Enter | Send (during a turn: into the running turn, or held if Claude Code's input is not empty) |
+| Chat | Ctrl+C | Copy the conversation's selection (when the message box has no selection) |
 | Chat composer | Shift+Enter | New line (kept when sent) |
 | Chat composer | ↑ first line / ↓ last line | Earlier / newer prompts |
 | Chat composer | Esc | Leave prompt history, draft restored |
