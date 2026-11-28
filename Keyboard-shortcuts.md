@@ -9,7 +9,7 @@
 | Sessions | Ctrl+P | Quick switcher |
 | Terminal, Chat | Ctrl+Shift+P | Quick switcher |
 | Quick switcher | ↑ / ↓, Enter, Ctrl+Enter, Esc | Move, open, open as another account, close |
-| Sessions | Ctrl+N | New session |
+| Sessions | Ctrl+N | New session (in a terminal or Chat tab Ctrl+N goes to Claude Code: use **+ New session** or the command palette) |
 | New session, folder field | ↑ / ↓, Page Up / Down, Enter | Move in Recent folders, pick |
 | Sessions | Ctrl+F | Search sessions |
 | Sessions | Ctrl+Shift+F | Search in conversations on / off |

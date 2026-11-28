@@ -142,7 +142,7 @@ If a check fails at that point, the original is kept and a notice says why.
 
 **Folder default:** opening or starting a session remembers the account and app for that folder. Use **Change** in the details pane to edit or clear it.
 
-**New session:** **Ctrl+N**. Choose a folder, an account, and CLI or Desktop. A folder that does not exist is offered to be created: press **Start** again. A folder Claude Code has not seen before asks whether you trust it; in Chat that question is a card with **Yes, I trust this folder** and **No, exit**.
+**New session:** the **+ New session** button at the top, **Ctrl+N** while Sessions has focus, or **New session…** in the command palette (**Ctrl+Shift+K** from a terminal or Chat tab, where Ctrl+N goes to Claude Code). Choose a folder, an account, and CLI or Desktop. A folder that does not exist is offered to be created: press **Start** again. A folder Claude Code has not seen before asks whether you trust it; in Chat that question is a card with **Yes, I trust this folder** and **No, exit**.
 
 **Recent folders** in that dialog is a scrolling list of up to 200 folders, newest activity first, with the last-active time. Type in the folder field to filter it. **↑ / ↓** and **Page Up / Down** move into the list (**Home** and **End** work there), **Enter** picks, and the next **Enter** starts. It leaves out archived and hidden sessions, sessions started by tools (while the list hides them), folders that no longer exist, temporary folders and Git worktrees. You can still type or browse to any folder.
 

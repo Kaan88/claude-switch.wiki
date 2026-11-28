@@ -11,7 +11,7 @@ You do not need to learn all of it. Start with the five minutes below.
 3. **Find a session.** Just start typing. The search looks at names, last prompts and folders.
 4. **Open it.** Select it and press **Enter**. It opens in a tab of the same window.
 5. **Switch between chat and terminal.** Use **Chat** / **Terminal** at the right of the tab strip.
-6. **Start something new.** Press **Ctrl+N**, choose a folder and an account.
+6. **Start something new.** Click **+ New session** at the top (or press **Ctrl+N** in Sessions), choose a folder and an account.
 
 Three things that save confusion:
 
